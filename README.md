@@ -8,7 +8,7 @@ Este guia irá ajudá-lo a configurar o ambiente necessário para executar a API
 
 2. **Composer:** O Composer é uma ferramenta de gerenciamento de pacotes para PHP. Ele é usado para instalar as dependências do projeto. Você pode baixar o Composer em [getcomposer.org](https://getcomposer.org/download/).
 
-3. **Banco de Dados:** Se você planeja usar um banco de dados, certifique-se de ter um sistema de gerenciamento de banco de dados instalado, como MySQL ou SQLite.
+3. **Banco de Dados:** MySQL 8* em ambiente local (xampp | laragon | phpserver)
 
 ### Clonando o Repositório
 
