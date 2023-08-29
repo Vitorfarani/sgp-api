@@ -20,7 +20,11 @@ git clone -b master git@10.11.62.153:sites-proderj/sgp-api.git
 
 ### Instalando Dependências
 
-Navegue até o diretório criado e execute: `composer install`
+Navegue até o diretório criado e execute: 
+
+```sh
+composer install
+```
 
 
 ### Configurando o Ambiente
