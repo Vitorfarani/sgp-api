@@ -58,11 +58,15 @@ class CreateInstall extends Migration
     function __table_afastamento(){
 
         Schema::create('afastamento', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('tipo_afastamento_id')->nullable()->index();
             $table->unsignedInteger('colaborador_id')->nullable()->index();
             $table->dateTime('inicio');
             $table->dateTime('fim')->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -70,20 +74,28 @@ class CreateInstall extends Migration
     function __table_afastamento_tipo(){
 
         Schema::create('afastamento_tipo', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('nome', 45);
             $table->timestamps();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
         });
     }
 
     function __table_cliente(){
 
         Schema::create('cliente', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('nome', 155);
             $table->string('email', 155);
             $table->string('telefone', 45);
             $table->string('responsavel', 155);
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -91,13 +103,17 @@ class CreateInstall extends Migration
     function __table_colaborador(){
 
         Schema::create('colaborador', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('nome', 150);
             $table->string('email', 150);
             $table->string('cpf', 11);
             $table->string('pr', 45);
             $table->date('nascimento');
             $table->unsignedInteger('setor_id')->nullable()->index();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -106,10 +122,14 @@ class CreateInstall extends Migration
 
         Schema::create('colaborador_conhecimento', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('colaborador_id')->nullable()->index();
             $table->unsignedInteger('conhecimento_id')->nullable()->index();
             $table->unsignedInteger('nivel_id')->nullable()->index();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -118,12 +138,16 @@ class CreateInstall extends Migration
 
         Schema::create('colaborador_vinculo_hist', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('id_colaborador')->nullable()->index();
             $table->unsignedInteger('id_vinculo')->nullable()->index();
             $table->enum('status', ['Atual', 'Histórico'])->nullable();
             $table->dateTime('data_inicio')->nullable();
             $table->dateTime('data_fim')->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -132,12 +156,16 @@ class CreateInstall extends Migration
 
         Schema::create('conhecimento', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('nome', 150);
             $table->string('descricao', 150);
             $table->float('dificuldade');
             $table->unsignedInteger('classe_id')->nullable()->index();
             $table->unsignedInteger('nivel_id')->nullable()->index();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -145,8 +173,12 @@ class CreateInstall extends Migration
     function __table_conhecimento_classe(){
 
         Schema::create('conhecimento_classe', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('nome', 45);
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -155,9 +187,13 @@ class CreateInstall extends Migration
 
         Schema::create('conhecimento_nivel', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('grau', 45);
             $table->float('multiplicador')->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -166,13 +202,17 @@ class CreateInstall extends Migration
 
         Schema::create('dias_trabalho', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('id_colaborador_vinculo_hist')->nullable()->index();
             $table->tinyInteger('segunda')->nullable();
             $table->tinyInteger('terca')->nullable();
             $table->tinyInteger('quarta')->nullable();
             $table->tinyInteger('quinta')->nullable();
             $table->tinyInteger('sexta')->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -180,9 +220,13 @@ class CreateInstall extends Migration
     function __table_diretorias(){
 
         Schema::create('diretorias', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('nome', 45);
             $table->string('sigla', 45);
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -190,9 +234,13 @@ class CreateInstall extends Migration
     function __table_empresa(){
 
         Schema::create('empresa', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('nome', 255)->nullable();
             $table->string('endereco', 255)->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -200,10 +248,14 @@ class CreateInstall extends Migration
     function __table_ferias(){
 
         Schema::create('ferias', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('colaborador_id')->nullable()->index();
             $table->date('inicio');
             $table->date('fim');
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -212,9 +264,13 @@ class CreateInstall extends Migration
 
         Schema::create('funcao', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('nome', 255)->nullable();
             $table->text('descricao')->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -222,10 +278,14 @@ class CreateInstall extends Migration
     function __table_inatividade(){
 
         Schema::create('inatividade', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->dateTime('data');
             $table->string('nome', 255);
             $table->enum('tipo', ['F', 'P', 'R'])->notNull();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -234,7 +294,7 @@ class CreateInstall extends Migration
 
         Schema::create('projeto', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('cliente_id')->nullable()->index();
             $table->unsignedInteger('setor_cliente_id')->nullable()->index();
             $table->unsignedInteger('projeto_status_id')->nullable()->index();
@@ -251,6 +311,10 @@ class CreateInstall extends Migration
             $table->string('prd_ip', 45)->nullable();
             $table->string('hml_servidor', 45)->nullable();
             $table->string('repositorio', 45)->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -259,9 +323,13 @@ class CreateInstall extends Migration
 
         Schema::create('projeto_conhecimento', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('projeto_id')->nullable()->index();
             $table->unsignedInteger('conhecimento_id')->nullable()->index();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -270,8 +338,12 @@ class CreateInstall extends Migration
 
         Schema::create('projeto_fase', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('descricao', 100)->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -280,11 +352,15 @@ class CreateInstall extends Migration
 
         Schema::create('projeto_responsavel', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('projeto_id')->nullable()->index();
             $table->unsignedInteger('colaborador_id')->nullable()->index();
             $table->date('inicio');
             $table->date('fim')->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -293,11 +369,15 @@ class CreateInstall extends Migration
 
         Schema::create('projeto_setor', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('projeto_id')->nullable()->index();
             $table->unsignedInteger('setor_id')->nullable()->index();
             $table->date('inicio');
             $table->date('fim')->nullable();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -306,8 +386,12 @@ class CreateInstall extends Migration
 
         Schema::create('projeto_status', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('descricao', 255)->notNull();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -315,11 +399,15 @@ class CreateInstall extends Migration
     function __table_setor(){
 
         Schema::create('setor', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('nome', 45)->notNull();
             $table->string('sigla', 45)->notNull();
             $table->unsignedInteger('responsavel')->nullable()->index();
             $table->unsignedInteger('subordinacao')->nullable()->index();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -327,8 +415,12 @@ class CreateInstall extends Migration
     function __table_status(){
 
         Schema::create('status', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('situacao', 255)->notNull();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -336,7 +428,7 @@ class CreateInstall extends Migration
     function __table_tarefa(){
 
         Schema::create('tarefa', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('projeto_id')->nullable()->index();
             $table->unsignedInteger('tarefa_base_id')->nullable()->index();
             $table->unsignedInteger('conhecimento_id')->nullable()->index();
@@ -344,6 +436,10 @@ class CreateInstall extends Migration
             $table->unsignedInteger('dificuldade_id')->nullable()->index();
             $table->string('descricao', 255)->notNull();
             $table->integer('tempo_determinado')->notNull();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -352,10 +448,14 @@ class CreateInstall extends Migration
 
         Schema::create('tarefa_base', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('descricao', 500)->notNull();
             $table->integer('tempo')->nullable();
             $table->unsignedInteger('tarefa_base_classe_id')->nullable()->index();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -364,8 +464,12 @@ class CreateInstall extends Migration
 
         Schema::create('tarefa_classe', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('nome', 45)->notNull();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -374,9 +478,13 @@ class CreateInstall extends Migration
 
         Schema::create('tarefa_dificuldade', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->string('dificuldade', 45)->notNull();
             $table->float('coeficiente', 8, 2)->notNull();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -384,7 +492,7 @@ class CreateInstall extends Migration
     function __table_tarefa_execucao(){
 
         Schema::create('tarefa_execucao', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('tarefa_id')->nullable()->index();
             $table->unsignedInteger('colaborador_id')->nullable()->index();
             $table->dateTime('dt_inicio_programado')->nullable();
@@ -393,6 +501,10 @@ class CreateInstall extends Migration
             $table->dateTime('dt_fim_real')->nullable();
             $table->integer('tempo_exec_tarefa')->nullable();
             $table->unsignedInteger('status_exec_tarefa_id')->nullable()->index();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -400,10 +512,14 @@ class CreateInstall extends Migration
     function __table_tarefa_interrupcao(){
 
         Schema::create('tarefa_interrupcao', function (Blueprint $table) {
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('tarefa_execucao_id')->nullable()->index();
             $table->dateTime('dt_execucao')->notNull();
             $table->string('motivo', 225)->notNull();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
@@ -412,7 +528,7 @@ class CreateInstall extends Migration
 
         Schema::create('vinculo', function (Blueprint $table) {
 
-            $table->id();
+            $table->unsignedInteger('id', 10)->autoIncrement();
             $table->integer('carga_horaria')->notNull();
             $table->unsignedInteger('id_empresa')->nullable()->index();
             $table->unsignedInteger('id_funcao')->nullable()->index();
@@ -420,6 +536,10 @@ class CreateInstall extends Migration
             $table->dateTime('data_inicio')->nullable();
             $table->dateTime('data_fim')->nullable();
             $table->tinyInteger('trabalha_todos_dias')->nullable()->index();
+            $table->string('created_by')->nullable();
+            $table->string('updated_by')->nullable();
+            $table->boolean('active', true);
+            $table->boolean('deleted', false);
             $table->timestamps();
         });
     }
