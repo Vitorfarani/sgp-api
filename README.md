@@ -49,7 +49,14 @@ CACHE_DRIVER=file
 QUEUE_CONNECTION=sync
 ```
 
+### Rodar as migrations
 
+Vá até o diretório raiz do projeto e execute:
+
+```sh
+php artisan migrate
+```
 
 ### Próximo passo (em desenvolvimento)
-1. criação das migrations
+1. criação das migrations (ok)
+2. criação dos relacionamentos entre as entidades usando as migrations inserindo as chaves e indices nas tabelas
