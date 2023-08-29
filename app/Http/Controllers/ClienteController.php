@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Interfaces\BaseInterface;
 use App\Services\ClienteService;
 use Laravel\Lumen\Routing\Controller;
 
-class ClienteController extends Controller implements BaseInterface
+class ClienteController extends Controller
 {
     private $clienteService;
 
@@ -21,23 +20,23 @@ class ClienteController extends Controller implements BaseInterface
         return response()->json(['errors' => false, "cliente" => $data]);
     }
 
-    public function store(array $data)
+    public function store(Request $request, Response $response)
     {
-        // Implementação do método store
+        // Usar $this->clienteService->store($request->all());
     }
 
-    public function update($id, array $data)
+    public function show(Request $request, Response $response, $id)
     {
-        // Implementação do método update
+        // Usar $this->clienteService->show($id);
     }
 
-    public function show($id)
+    public function update(Request $request, Response $response, $id)
     {
-        // Implementação do método show
+        // Usar $this->clienteService->updateData($id, $request->all());
     }
 
-    public function delete($id)
+    public function delete(Request $request, Response $response, $id)
     {
-        // Implementação do método delete
+        // Usar $this->clienteService->deleteData($id);
     }
 }
