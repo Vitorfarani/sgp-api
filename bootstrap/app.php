@@ -111,11 +111,9 @@ $app->router->group([
     require __DIR__.'/../routes/web.php';
 });
 
-$app->bind(
-    \App\Interfaces\Cliente\ClienteRepositoryInterface::class,
-    \App\Repositories\ClienteRepository::class,
-    \App\Interfaces\Cliente\ClienteServiceInterface::class,
-    \App\Services\ClienteService::class
-);
+// $app->bind(
+//     \App\Interfaces\Cliente\ClienteInterface::class,
+//     \App\Services\ClienteService::class
+// );
 
 return $app;

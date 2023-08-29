@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Interfaces\Cliente\ClienteInterface;
+use App\Interfaces\BaseInterface;
 use App\Services\ClienteService;
 use Laravel\Lumen\Routing\Controller;
 
-class ClienteController extends Controller implements ClienteInterface
+class ClienteController extends Controller implements BaseInterface
 {
     private $clienteService;
 
-    public function __construct()
+    public function __construct( ClienteService $clienteService)
     {
-        $this->clienteService = new ClienteService();
+        $this->clienteService = $clienteService;
     }
 
     public function getAll()
@@ -23,22 +23,21 @@ class ClienteController extends Controller implements ClienteInterface
 
     public function store(array $data)
     {
-        
+        // Implementação do método store
     }
 
     public function update($id, array $data)
     {
-        
+        // Implementação do método update
     }
 
     public function show($id)
     {
-        
+        // Implementação do método show
     }
 
     public function delete($id)
     {
-        
+        // Implementação do método delete
     }
-
 }

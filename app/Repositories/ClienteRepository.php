@@ -2,10 +2,10 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\Cliente\ClienteInterface;
+use App\Interfaces\BaseInterface;
 use App\Models\ClienteModel as Cliente;
 
-class ClienteRepository implements ClienteInterface
+class ClienteRepository implements BaseInterface
 {
     public function getAll()
     {
