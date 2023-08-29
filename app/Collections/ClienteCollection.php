@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Collections;
 
 use Illuminate\Support\Collection;
 

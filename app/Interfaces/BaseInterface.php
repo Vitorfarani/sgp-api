@@ -1,8 +1,8 @@
 <?php 
 
-namespace App\Interfaces\Cliente;
+namespace App\Interfaces;
 
-interface ClienteInterface
+interface BaseInterface
 {
     public function getAll();
     public function store(array $data);

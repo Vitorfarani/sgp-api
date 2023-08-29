@@ -2,25 +2,29 @@
 
 namespace App\Services;
 
-use App\Interfaces\Cliente\ClienteInterface;
+use App\Collections\ClienteCollection;
+use App\Interfaces\BaseInterface;
 use App\Repositories\ClienteRepository;
 
-class ClienteService implements ClienteInterface
+class ClienteService implements BaseInterface
 {
     protected $clienteRepository;
 
-    public function __construct()
+    public function __construct(ClienteRepository $clienteRepository)
     {
-        $this->clienteRepository = new ClienteRepository();
+        $this->clienteRepository = $clienteRepository;
     }
 
     public function getAll()
     {
+        
         return $this->clienteRepository->getAll();
     }
 
     public function store(array $data)
     {
+        //$clienteCollection = new ClienteCollection($data);
+
         return $this->clienteRepository->store($data);
     }
 
