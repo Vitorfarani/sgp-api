@@ -9,7 +9,7 @@ class ClienteRepository implements BaseInterface
 {
     public function getAll()
     {
-        return Cliente::all();
+        return Cliente::getAll();
     }
 
     public function store(array $data)
@@ -19,14 +19,14 @@ class ClienteRepository implements BaseInterface
 
     public function show($id)
     {
-        return Cliente::find($id);
+        return Cliente::show($id);
     }
 
     public function update($id, array $data)
     {
         $cliente = Cliente::find($id);
         if ($cliente) {
-            $cliente->update($data);
+            $cliente->updateData($id, $data);
             return $cliente;
         }
         return null;
@@ -35,10 +35,12 @@ class ClienteRepository implements BaseInterface
     public function delete($id)
     {
         $cliente = Cliente::find($id);
+
+        $logicDelete = ["id"=>$id, "active" => 0, "deleted"=> 1];
         if ($cliente) {
-            $cliente->delete();
-            return true;
+            $cliente->update($logicDelete);
+            return $cliente;
         }
-        return false;
+        return null;
     }
 }

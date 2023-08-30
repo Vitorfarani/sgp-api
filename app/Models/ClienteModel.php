@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class ClienteModel extends Model
 {
     protected $table = 'cliente';
-    protected $fillable = ['nome', 'email', 'telefone', 'responsavel'];
+    protected $fillable = ['nome', 'email', 'telefone', 'responsavel','created_by', 'updated_by','active','deleted'];
 
     public static function getAll()
     {
-        return self::all();
+        return self::where('active', 1)->where('deleted', 0)->get();
     }
 
     public static function show($id)
@@ -21,7 +21,8 @@ class ClienteModel extends Model
 
     public static function store(array $data)
     {
-        return self::create($data);
+        $record = self::create($data);
+        return $record->id;
     }
 
     public static function updateData($id, array $data)
@@ -32,14 +33,5 @@ class ClienteModel extends Model
             return $cliente;
         }
         return null;
-    }
-
-    public static function deleteData($id)
-    {
-        $cliente = self::find($id);
-        if ($cliente) {
-            return $cliente->delete();
-        }
-        return false;
     }
 }

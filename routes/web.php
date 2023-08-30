@@ -22,7 +22,7 @@ $router->group(['prefix' => 'cliente'], function ($router) {
 
     $router->get('/', 'ClienteController@getAll');
     $router->post('/store', 'ClienteController@store');
-    $router->get('/{id}', 'ClienteController@show');
-    $router->put('/{id}', 'ClienteController@update');
-    $router->delete('/{id}', 'ClienteController@delete');
+    $router->get('/show/{id}', 'ClienteController@show');
+    $router->put('/update/{id}', 'ClienteController@update');
+    $router->delete('/delete/{id}', 'ClienteController@delete');
 });

@@ -21,10 +21,9 @@ class ClienteService implements BaseInterface
         return $this->clienteRepository->getAll();
     }
 
-    public function store(array $data)
+    public function store($data)
     {
         //$clienteCollection = new ClienteCollection($data);
-
         return $this->clienteRepository->store($data);
     }
 
