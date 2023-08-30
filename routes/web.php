@@ -37,3 +37,13 @@ $router->group(['prefix' => 'empresa'], function ($router) {
     $router->put('/update/{id}', 'EmpresaController@update');
     $router->delete('/delete/{id}', 'EmpresaController@delete');
 });
+
+//Conhecimento Classe
+$router->group(['prefix' => 'conhecimentoclasse'], function ($router) {
+
+    $router->get('/', 'ConhecimentoClasseController@getAll');
+    $router->post('/store', 'ConhecimentoClasseController@store');
+    $router->get('/show/{id}', 'ConhecimentoClasseController@show');
+    $router->put('/update/{id}', 'ConhecimentoClasseController@update');
+    $router->delete('/delete/{id}', 'ConhecimentoClasseController@delete');
+});

@@ -11,6 +11,8 @@ class ClienteCollection extends Collection
         parent::__construct($items);
     }
 
+    //exemplo de metodo para tratar os dados da entidade
+    //Collection serve para validar os dados. Deve ser chamada no SERVICE.
     public function getNomeMaiusculo()
     {
         return $this->map(function ($cliente) {
