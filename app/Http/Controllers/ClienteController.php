@@ -4,15 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Services\ClienteService;
 use Laravel\Lumen\Routing\Controller;
-use Illuminate\Http\Client\Request;
-use Illuminate\Http\Client\Response;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use App\Interfaces\ControllerInterface;
 
 class ClienteController extends Controller implements ControllerInterface
 {
     private $clienteService;
 
-    public function __construct( ClienteService $clienteService)
+    public function __construct(ClienteService $clienteService)
     {
         $this->clienteService = $clienteService;
     }
@@ -20,26 +20,71 @@ class ClienteController extends Controller implements ControllerInterface
     public function getAll()
     {
         $data = $this->clienteService->getAll();
-        return response()->json(['errors' => false, "cliente" => $data]);
+        return response()->json(["cliente" => $data], 200);
     }
 
-    public function store(Request $request, Response $response)
-    {
-        // Usar $this->clienteService->store($request->all());
+    public function store(Request $request)
+    {   
+        try {
+            
+            $store = $this->clienteService->store($request->all());
+            
+            if($store) return response()->json(["error" => false, "msg" => "Cliente Inserido com Sucesso.", "cliente" => $store], 200);
+            return false;
+
+        } catch (\Throwable $th) {
+
+            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        }
     }
 
-    public function show(Request $request, Response $response)
+    public function show($id)
     {
-        // Usar $this->clienteService->show($id);
+        try {
+            
+            $show = $this->clienteService->show($id);
+            
+            if($show) return response()->json(["error" => false, "msg" => "", "cliente" => $show], 200);
+
+            return response()->json(["error" => true, "msg" => "Cliente Não Encontrado.", "cliente" => $show], 404);;
+
+        } catch (\Throwable $th) {
+
+            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        }
     }
 
-    public function update(Request $request, Response $response)
+    public function update($id, Request $request)
     {
-        // Usar $this->clienteService->updateData($id, $request->all());
+        try {
+            
+            $update = $this->clienteService->update($id, $request->all());
+            
+            if($update) return response()->json(["error" => false, "msg" => "Cliente Atualizado com Sucesso.", "cliente" => $update], 200);
+
+            return response()->json(["error" => true, "msg" => "Não foi Possível Atualizar. Cliente não encontrado."], 404);
+
+
+        } catch (\Throwable $th) {
+
+            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        }
     }
 
-    public function delete(Request $request, Response $response)
+    public function delete($id)
     {
-        // Usar $this->clienteService->deleteData($id);
+        try {
+            
+            $delete = $this->clienteService->delete($id, array());
+            
+            if($delete) return response()->json(["error" => false, "msg" => "Cliente Removido com Sucesso.", "cliente" => $delete['id']], 200);
+
+            return response()->json(["error" => true, "msg" => "Não foi Possível Excluir. Cliente não encontrado."], 404);
+
+
+        } catch (\Throwable $th) {
+
+            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        }
     }
 }

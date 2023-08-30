@@ -1,14 +1,14 @@
 <?php 
 
 namespace App\Interfaces;
-use Illuminate\Http\Client\Request;
-use Illuminate\Http\Client\Response;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 interface ControllerInterface
 {
     public function getAll();
-    public function store(Request $request, Response $response);
-    public function show(Request $request, Response $response);
-    public function update(Request $request, Response $response);
-    public function delete(Request $request, Response $response);
+    public function store(Request $request);
+    public function show($id);
+    public function update($id, Request $request);
+    public function delete($id);
 }
