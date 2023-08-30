@@ -18,6 +18,7 @@ $router->get('/', function () use ($router) {
     return $router->app->version(); 
 });
 
+//Cliente
 $router->group(['prefix' => 'cliente'], function ($router) {
 
     $router->get('/', 'ClienteController@getAll');
@@ -25,4 +26,14 @@ $router->group(['prefix' => 'cliente'], function ($router) {
     $router->get('/show/{id}', 'ClienteController@show');
     $router->put('/update/{id}', 'ClienteController@update');
     $router->delete('/delete/{id}', 'ClienteController@delete');
+});
+
+//Empresa
+$router->group(['prefix' => 'empresa'], function ($router) {
+
+    $router->get('/', 'EmpresaController@getAll');
+    $router->post('/store', 'EmpresaController@store');
+    $router->get('/show/{id}', 'EmpresaController@show');
+    $router->put('/update/{id}', 'EmpresaController@update');
+    $router->delete('/delete/{id}', 'EmpresaController@delete');
 });
