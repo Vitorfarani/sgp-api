@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Services\SetorService;
 use Laravel\Lumen\Routing\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use App\Interfaces\ControllerInterface;
 
 class SetorController extends Controller implements ControllerInterface

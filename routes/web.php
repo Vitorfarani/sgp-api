@@ -46,7 +46,7 @@ $router->group(['prefix' => 'setor'], function ($router) {
     $router->get('/show/{id}', 'SetorController@show');
     $router->put('/update/{id}', 'SetorController@update');
     $router->delete('/delete/{id}', 'SetorController@delete');
-
+});
 
 //Conhecimento Classe
 $router->group(['prefix' => 'conhecimentoclasse'], function ($router) {
