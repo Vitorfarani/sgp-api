@@ -61,6 +61,33 @@ Vá até o diretório raiz do projeto e execute:
 php artisan migrate
 ```
 
+### Crie sua Chave JWT para assinar sua autenticação
+
+```sh
+php artisan jwt:secret
+```
+## Rodar locahost 
+Vá até o diretório raiz do projeto e execute:
+
+### sem SSL
+```sh
+php -S localhost:8000
+```
+### Com SSL
+
+Instale o [symfony-cli](https://symfony.com/download)
+
+```sh
+symfony server:ca:install
+```
+rode localhost
+
+```sh
+symfony server
+```
+
 ### Próximo passo (em desenvolvimento)
 1. criação das migrations (ok)
 2. criação dos relacionamentos entre as entidades usando as migrations inserindo as chaves e indices nas tabelas
+
+

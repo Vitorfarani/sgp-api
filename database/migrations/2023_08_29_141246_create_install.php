@@ -13,6 +13,7 @@ class CreateInstall extends Migration
      */
     public function up()
     {
+        $this->__table_user();
         $this->__table_afastamento();
         $this->__table_afastamento_tipo();
         $this->__table_cliente();
@@ -53,6 +54,21 @@ class CreateInstall extends Migration
     public function down()
     {
         //there's no down on this migration
+    }
+
+    function __table_user(){
+
+        Schema::create('user', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->nullable();
+            $table->string('cpf')->unique();
+            $table->string('thumbnail')->nullable();
+            $table->rememberToken();
+            $table->timestamps();
+            $table->string('updated_by_user')->nullable();
+            $table->boolean('active', true);
+        });
     }
 
     function __table_afastamento(){

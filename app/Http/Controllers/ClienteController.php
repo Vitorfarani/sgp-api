@@ -17,7 +17,7 @@ class ClienteController extends Controller implements ControllerInterface
         $this->clienteService = $clienteService;
     }
 
-    public function getAll()
+    public function getAll(Request $request)
     {
         $data = $this->clienteService->getAll();
         return response()->json(["cliente" => $data], 200);

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Cache\NullStore;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -13,6 +14,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+    
+       //check that app is local
+        if (env('APP_ENV') === 'local') {
+        //if local register your services you require for development
+            // $this->app->register('Barryvdh\Debugbar\ServiceProvider');
+        } else {
+        //else register your services you require for production
+            $this->app['request']->server->set('HTTPS', true);
+        }
     }
 }
