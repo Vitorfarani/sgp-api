@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use App\Interfaces\ControllerInterface;
 
-class ClienteController extends Controller implements ControllerInterface
+class ClienteController extends BaseController implements ControllerInterface
 {
     private $clienteService;
 
@@ -17,7 +17,7 @@ class ClienteController extends Controller implements ControllerInterface
         $this->clienteService = $clienteService;
     }
 
-    public function getAll(Request $request)
+    public function getAll()
     {
         $data = $this->clienteService->getAll();
         return response()->json(["cliente" => $data], 200);

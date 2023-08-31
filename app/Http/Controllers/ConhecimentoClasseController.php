@@ -3,12 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Services\ConhecimentoClasseService;
-use Laravel\Lumen\Routing\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use App\Interfaces\ControllerInterface;
 
-class ConhecimentoClasseController extends Controller implements ControllerInterface
+class ConhecimentoClasseController extends BaseController implements ControllerInterface
 {
     private $conhecimentoClasseService;
 

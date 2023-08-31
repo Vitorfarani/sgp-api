@@ -39,12 +39,13 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
         $router->post('logout', 'AuthController@logout');
         // $router->post('refresh', 'AuthController@refresh');
 
+        //cliente
         $router->group(['prefix' => 'cliente'], function ($router) {
             $router->get('/', 'ClienteController@getAll');
             $router->post('/store', 'ClienteController@store');
-            $router->get('/{id}', 'ClienteController@show');
-            $router->put('/{id}', 'ClienteController@update');
-            $router->delete('/{id}', 'ClienteController@delete');
+            $router->get('/show/{id}', 'ClienteController@show');
+            $router->put('/update/{id}', 'ClienteController@update');
+            $router->delete('/delete/{id}', 'ClienteController@delete');
         });
 
         //Empresa
@@ -67,6 +68,16 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
             $router->delete('/delete/{id}', 'SetorController@delete');
         });
         
+        //Conhecimento
+        $router->group(['prefix' => 'conhecimento'], function ($router) {
+        
+            $router->get('/', 'ConhecimentoController@getAll');
+            $router->post('/store', 'ConhecimentoController@store');
+            $router->get('/show/{id}', 'ConhecimentoController@show');
+            $router->put('/update/{id}', 'ConhecimentoController@update');
+            $router->delete('/delete/{id}', 'ConhecimentoController@delete');
+        });
+        
         //Conhecimento Classe
         $router->group(['prefix' => 'conhecimentoclasse'], function ($router) {
         
@@ -75,7 +86,17 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
             $router->get('/show/{id}', 'ConhecimentoClasseController@show');
             $router->put('/update/{id}', 'ConhecimentoClasseController@update');
             $router->delete('/delete/{id}', 'ConhecimentoClasseController@delete');
-        
         });
+        
+        //Conhecimento Nivel
+        $router->group(['prefix' => 'conhecimentonivel'], function ($router) {
+        
+            $router->get('/', 'ConhecimentoNivelController@getAll');
+            $router->post('/store', 'ConhecimentoNivelController@store');
+            $router->get('/show/{id}', 'ConhecimentoNivelController@show');
+            $router->put('/update/{id}', 'ConhecimentoNivelController@update');
+            $router->delete('/delete/{id}', 'ConhecimentoNivelController@delete');
+        });
+
     });
 });

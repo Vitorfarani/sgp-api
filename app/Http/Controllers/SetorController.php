@@ -7,7 +7,7 @@ use Laravel\Lumen\Routing\Controller;
 use Illuminate\Http\Request;
 use App\Interfaces\ControllerInterface;
 
-class SetorController extends Controller implements ControllerInterface
+class SetorController extends BaseController implements ControllerInterface
 {
     private $setorService;
 
