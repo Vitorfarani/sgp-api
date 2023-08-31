@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use App\Interfaces\ControllerInterface;
 
-class EmpresaController extends Controller implements ControllerInterface
+class EmpresaController extends BaseController implements ControllerInterface
 {
     private $empresaService;
 

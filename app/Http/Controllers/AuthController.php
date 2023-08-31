@@ -12,19 +12,19 @@ use \Tymon\JWTAuth\Exceptions\JWTException;
 
 class AuthController extends BaseController
 {
-  
+
   public function __construct()
   {
-      $this->middleware('auth:api', ['except' => ['login', 'loginDev']]);
+    $this->middleware('auth:api', ['except' => ['login', 'loginDev']]);
   }
 
   public function loginDev(Request $request, Response $response)
   {
-    if(env('APP_ENV') !== 'local') throw new Exception("Login não autorizado.", 401);
+    if (env('APP_ENV') !== 'local') throw new Exception("Login não autorizado.", 401);
     try {
       $cpf = '74445189715';
 
-      if(!$cpf) throw new Exception("Login inválido.", 400);
+      if (!$cpf) throw new Exception("Login inválido.", 400);
 
       $firstAccess = false;
 
@@ -47,7 +47,6 @@ class AuthController extends BaseController
           'token_type' => 'bearer',
           'expires_in' => auth()->factory()->getTTL() * 60
         ];
-        
       } else {
         throw new Exception("Usuário não encontrado.", 404);
       }
@@ -81,7 +80,7 @@ class AuthController extends BaseController
 
       $cpf = $payload['preferred_username'];
 
-      if(!$cpf) throw new Exception("Login inválido.", 400);
+      if (!$cpf) throw new Exception("Login inválido.", 400);
 
       $firstAccess = false;
 
@@ -107,7 +106,6 @@ class AuthController extends BaseController
           'token_type' => 'bearer',
           'expires_in' => auth()->factory()->getTTL() * 60
         ];
-        
       } else {
         throw new Exception("Usuário não encontrado.", 404);
       }
