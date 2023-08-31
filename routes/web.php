@@ -32,6 +32,7 @@ $router->options(
 $router->group(['prefix' => 'api/v1'], function () use (&$router) {
     
     $router->post('login', 'AuthController@login');
+    $router->post('login-dev', 'AuthController@loginDev');
 
     $router->group(['middleware' => 'auth:api'], function () use (&$router) {
         $router->get('me', 'AuthController@me');

@@ -15,9 +15,47 @@ class AuthController extends BaseController
   
   public function __construct()
   {
-      $this->middleware('auth:api', ['except' => ['login']]);
+      $this->middleware('auth:api', ['except' => ['login', 'loginDev']]);
   }
 
+  public function loginDev(Request $request, Response $response)
+  {
+    if(env('APP_ENV') !== 'local') throw new Exception("Login não autorizado.", 401);
+    try {
+      $cpf = '74445189715';
+
+      if(!$cpf) throw new Exception("Login inválido.", 400);
+
+      $firstAccess = false;
+
+      $user = User::where('cpf', $cpf)->first();
+
+      // if(!$user) {
+      //   $firstAccess = true;
+      //   $colaborador = Colaborador::where('cpf', $cpf)->first();
+      //    if(!$colaborador) throw new Exception("Usuário não encontrado.", 404);
+      //
+      // }
+
+      if ($user) {
+        if (!$token = auth()->login($user, true)) {
+          throw new Exception('Unauthorized', 401);
+        }
+
+        $token_auth = [
+          'access_token' => $token,
+          'token_type' => 'bearer',
+          'expires_in' => auth()->factory()->getTTL() * 60
+        ];
+        
+      } else {
+        throw new Exception("Usuário não encontrado.", 404);
+      }
+      return $this->createApiResponse(['token' => $token_auth, 'user' => $user]);
+    } catch (\Throwable | JWTException | \Exception | Handler $e) {
+      return $this->createApiResponse(['type' => 'Error', 'message' => $e->getMessage()], $e->getCode());
+    }
+  }
   public function login(Request $request, Response $response)
   {
     try {
