@@ -15,9 +15,9 @@ class ConhecimentoClasseService implements BaseInterface
         $this->conhecimentoClasseService = $conhecimentoClasseService;
     }
 
-    public function getAll()
+    public function getAll($filters)
     {
-        return $this->conhecimentoClasseService->getAll();
+        return $this->conhecimentoClasseService->getAll($filters);
     }
 
     public function store($data)

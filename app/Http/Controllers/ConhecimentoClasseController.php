@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\ConhecimentoClasseService;
 use Illuminate\Http\Request;
 use App\Interfaces\ControllerInterface;
+use Exception;
 
 class ConhecimentoClasseController extends BaseController implements ControllerInterface
 {
@@ -18,16 +19,12 @@ class ConhecimentoClasseController extends BaseController implements ControllerI
     public function getAll(Request $request)
     {
         try {
-            
-            $data = $this->conhecimentoClasseService->getAll();
-            
-            if($data) return response()->json(["error"=> false, "msg" =>"", "conhecimento_classe" => $data], 200);
+            $filters = $this->bindFilters($request);
+            $data = $this->conhecimentoClasseService->getAll($filters);
 
-            return response()->json(["error" => true, "msg" => "Não há registros a serem exibidos.", "conhecimento_classe" => []], 404);
-
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+            return $this->createApiResponse($data);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 
@@ -36,13 +33,13 @@ class ConhecimentoClasseController extends BaseController implements ControllerI
         try {
             
             $store = $this->conhecimentoClasseService->store($request->all());
+
+            if(!$store) throw new Exception("Falha no cadastro.", 400);
             
-            if($store) return response()->json(["error" => false, "msg" => "Classe de Conhecimento Inserido com Sucesso.", "conhecimento_classe" => $store], 200);
-            return false;
+            return $this->createApiResponse(["message" => "Classe de Conhecimento Inserido com Sucesso.", "conhecimento_classe" => $store]);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
 
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
         }
     }
 
@@ -51,14 +48,13 @@ class ConhecimentoClasseController extends BaseController implements ControllerI
         try {
             
             $show = $this->conhecimentoClasseService->show($id);
-            
-            if($show) return response()->json(["error" => false, "msg" => "", "conhecimento_classe" => $show], 200);
 
-            return response()->json(["error" => true, "msg" => "Classe de Conhecimento não Encontrada.", "conhecimento_classe" => $show], 404);
+            if(!$show) throw new Exception("Classe de Conhecimento não Encontrada.", 404);
 
-        } catch (\Throwable $th) {
+            return $this->createApiResponse($show);
 
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 
@@ -67,15 +63,12 @@ class ConhecimentoClasseController extends BaseController implements ControllerI
         try {
             
             $update = $this->conhecimentoClasseService->update($id, $request->all());
+
+            if(!$update) throw new Exception("Falha na atualização.", 400);
             
-            if($update) return response()->json(["error" => false, "msg" => "Classe de Conhecimento Atualizado com Sucesso.", "conhecimento_classe" => $update], 200);
-
-            return response()->json(["error" => true, "msg" => "Não foi Possível Atualizar. Classe de Conhecimento não encontrada."], 404);
-
-
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+            return $this->createApiResponse(["message" => "Classe de Conhecimento Atualizada com Sucesso.", "conhecimento_classe" => $update]);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 
@@ -83,16 +76,13 @@ class ConhecimentoClasseController extends BaseController implements ControllerI
     {
         try {
             
-            $delete = $this->conhecimentoClasseService->delete($id, array());
+            $delete = $this->conhecimentoClasseService->delete($id);
+            if(!$delete) throw new Exception("Não foi Possível Excluir. Classe de Conhecimento não encontrada.", 400);
             
-            if($delete) return response()->json(["error" => false, "msg" => "Classe de Conhecimento Removida com Sucesso.", "conhecimento_classe" => $delete['id']], 200);
+            return $this->createApiResponse(["message" => "Classe de Conhecimento Removida com Sucesso.", "cliente" => $delete]);
 
-            return response()->json(["error" => true, "msg" => "Não foi Possível Excluir. Classe de Conhecimento não encontrada."], 404);
-
-
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 }

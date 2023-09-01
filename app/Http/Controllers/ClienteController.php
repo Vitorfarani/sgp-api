@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Laravel\Lumen\Routing\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use App\Interfaces\ControllerInterface;
 use App\Services\ClienteService;
 use Exception;
@@ -21,14 +19,15 @@ class ClienteController extends BaseController implements ControllerInterface
     public function getAll(Request $request)
     {
         try {
-         
-            $data = $this->clienteService->getAll();
+            $filters = $this->bindFilters($request);
+            $data = $this->clienteService->getAll($filters);
 
             return $this->createApiResponse($data);
         } catch (\Throwable | \Exception $e) {
             return $this->createApiErrorResponse($e);
         }
     }
+    
 
     public function store(Request $request)
     {   
@@ -79,7 +78,6 @@ class ClienteController extends BaseController implements ControllerInterface
         try {
             
             $delete = $this->clienteService->delete($id);
-            
             if(!$delete) throw new Exception("Não foi possível excluir esse cliente", 400);
             
             return $this->createApiResponse(["message" => "Cliente excluído com Sucesso.", "cliente" => $delete]);
