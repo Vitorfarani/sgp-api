@@ -15,10 +15,9 @@ class ClienteService implements BaseInterface
         $this->clienteRepository = $clienteRepository;
     }
 
-    public function getAll()
+    public function getAll($filters)
     {
-        
-        return $this->clienteRepository->getAll();
+        return $this->clienteRepository->getAll($filters);
     }
 
     public function store($data)

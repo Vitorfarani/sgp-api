@@ -3,9 +3,7 @@
 namespace App\Repositories;
 
 use App\Interfaces\BaseInterface;
-use App\Models\ConhecimentoClasseModel;
 use App\Models\ConhecimentoModel as Conhecimento;
-use Illuminate\Database\Eloquent\Builder;
 
 class ConhecimentoRepository extends AbstractRepository implements BaseInterface
 {
@@ -42,11 +40,12 @@ class ConhecimentoRepository extends AbstractRepository implements BaseInterface
         return Conhecimento::with('conhecimentoClasse')->with('conhecimentoNivel')->find($id);
     }
 
-    public function update($id, array $data)
+    public function update($id, $data )
     {
         $conhecimento = Conhecimento::find($id);
+        
         if ($conhecimento) {
-            $conhecimento->update($id, $data);
+            $conhecimento->update($data);
             return $conhecimento;
         }
         return null;

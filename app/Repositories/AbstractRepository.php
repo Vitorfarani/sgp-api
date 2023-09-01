@@ -2,10 +2,8 @@
 
 namespace App\Repositories;
 
-use App\Interfaces\BaseInterface;
-use App\Models\ClienteModel as Cliente;
-use Exception;
 use Illuminate\Database\Eloquent\Builder;
+use Exception;
 
 abstract class AbstractRepository
 {

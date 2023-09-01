@@ -48,7 +48,7 @@ class ConhecimentoController extends BaseController implements ControllerInterfa
             
             $show = $this->conhecimentoService->show($id);
 
-            if(!$show) throw new Exception("Conhecimento não encontrado.", 404);
+            if(!$show) throw new Exception("Conhecimento não encontrado.", 200);
 
             return $this->createApiResponse($show);
 

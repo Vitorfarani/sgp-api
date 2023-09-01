@@ -4,43 +4,54 @@ namespace App\Repositories;
 
 use App\Interfaces\BaseInterface;
 use App\Models\ConhecimentoClasseModel as ConhecimentoClasse;
+use Exception;
 
-class ConhecimentoClasseRepository implements BaseInterface
+class ConhecimentoClasseRepository extends AbstractRepository implements BaseInterface
 {
-    public function getAll()
+    public function getAll($filters)
     {
-        return ConhecimentoClasse::getAll();
+        $searchColumns = [
+            'nome',
+            'descricao'
+        ];
+        $sortableColumns = [
+            'nome',
+            'descricao'
+        ];
+        
+        $query = ConhecimentoClasse::query();
+
+        $this->filterActives($query, $filters);
+        $this->applySearch($query, $filters, $searchColumns);
+        $this->applyOrder($query, $filters, $sortableColumns);
+     
+        return $query->paginate($filters['perPage']);
     }
 
     public function store(array $data)
     {
-        return ConhecimentoClasse::store($data);
+        $created = ConhecimentoClasse::create($data);
+        return $this->show($created->id);
     }
 
     public function show($id)
     {
-        return ConhecimentoClasse::show($id);
+        return ConhecimentoClasse::find($id);
     }
 
-    public function update($id, array $data)
+    public function update($id, $data )
     {
-        $conhecimentoClasse = ConhecimentoClasse::find($id);
-        if ($conhecimentoClasse) {
-            $conhecimentoClasse->updateData($id, $data);
-            return $conhecimentoClasse['id'];
+        $conhecimento = ConhecimentoClasse::find($id);
+        
+        if ($conhecimento) {
+            $conhecimento->update($data);
+            return $conhecimento;
         }
         return null;
     }
 
     public function delete($id)
     {
-        $conhecimentoClasse = ConhecimentoClasse::find($id);
-
-        $logicDelete = ["id"=>$id, "active" => 0, "deleted_at"=> 1];
-        if ($conhecimentoClasse) {
-            $conhecimentoClasse->update($logicDelete);
-            return $conhecimentoClasse;
-        }
-        return null;
+        return ConhecimentoClasse::find($id)->delete();
     }
 }
