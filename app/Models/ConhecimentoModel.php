@@ -3,35 +3,22 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class ConhecimentoModel extends Model
+class ConhecimentoModel extends AbstractModel
 {
     protected $table = 'conhecimento';
-    protected $fillable = ['nome','descricao', 'dificuldade', 'classe_id', 'nivel_id', 'created_by', 'updated_by','active','deleted'];
-
-    public static function getAll()
+    protected $fillable = ['nome','descricao', 'dificuldade', 'created_by', 'updated_by','active'];
+    
+    protected $hidden = ['conhecimento_classe_id', 'conhecimento_nivel_id'];
+ 
+    
+    public function conhecimentoClasse() : BelongsTo
     {
-        return self::where('active', 1)->where('deleted', 0)->get();
+        return $this->belongsTo(ConhecimentoClasseModel::class, 'conhecimento_classe_id');
     }
-
-    public static function show($id)
+    public function conhecimentoNivel() : BelongsTo
     {
-        return self::find($id);
-    }
-
-    public static function store(array $data)
-    {
-        $record = self::create($data);
-        return $record->id;
-    }
-
-    public static function updateData($id, array $data)
-    {
-        $empresa = self::find($id);
-        if ($empresa) {
-            $empresa->update($data);
-            return $empresa;
-        }
-        return null;
+        return $this->belongsTo(ConhecimentoNivelModel::class, 'conhecimento_nivel_id');
     }
 }

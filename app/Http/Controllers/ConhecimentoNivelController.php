@@ -15,7 +15,7 @@ class ConhecimentoNivelController extends BaseController implements ControllerIn
         $this->conhecimentoNivelService = $conhecimentoNivelService;
     }
 
-    public function getAll()
+    public function getAll(Request $request)
     {
         $data = $this->conhecimentoNivelService->getAll();
         return response()->json(["conhecimento_nivel" => $data], 200);

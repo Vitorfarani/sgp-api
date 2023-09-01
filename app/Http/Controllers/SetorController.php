@@ -16,7 +16,7 @@ class SetorController extends BaseController implements ControllerInterface
         $this->setorService = $setorService;
     }
 
-    public function getAll()
+    public function getAll(Request $request)
     {
         try {
             

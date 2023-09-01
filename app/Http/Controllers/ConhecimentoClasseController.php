@@ -15,7 +15,7 @@ class ConhecimentoClasseController extends BaseController implements ControllerI
         $this->conhecimentoClasseService = $conhecimentoClasseService;
     }
 
-    public function getAll()
+    public function getAll(Request $request)
     {
         try {
             

@@ -4,43 +4,40 @@ namespace App\Repositories;
 
 use App\Interfaces\BaseInterface;
 use App\Models\ClienteModel as Cliente;
+use Exception;
 
 class ClienteRepository implements BaseInterface
 {
     public function getAll()
     {
-        return Cliente::getAll();
+        return Cliente::where('active', 1)->get();
     }
 
     public function store(array $data)
     {
-        return Cliente::store($data);
+        return Cliente::create($data);
     }
 
     public function show($id)
     {
-        return Cliente::show($id);
+        $cliente = Cliente::find($id);
+        if(!$cliente) throw new Exception("Cliente não encontrado", 404);
+        return $cliente;
     }
 
     public function update($id, array $data)
     {
         $cliente = Cliente::find($id);
-        if ($cliente) {
-            $cliente->updateData($id, $data);
-            return $cliente;
-        }
-        return null;
+        if(!$cliente) throw new Exception("Cliente não encontrado", 404);
+
+        return $cliente->update($id, $data);
     }
 
     public function delete($id)
     {
         $cliente = Cliente::find($id);
-
-        $logicDelete = ["id"=>$id, "active" => 0, "deleted"=> 1];
-        if ($cliente) {
-            $cliente->update($logicDelete);
-            return $cliente;
-        }
-        return null;
+        if(!$cliente) throw new Exception("Cliente não encontrado", 404);
+        $cliente->softDeleted();
+        return $cliente; 
     }
 }

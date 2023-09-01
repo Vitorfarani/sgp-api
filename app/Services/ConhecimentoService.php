@@ -15,9 +15,9 @@ class ConhecimentoService implements BaseInterface
         $this->conhecimentoRepository = $conhecimentoRepository;
     }
 
-    public function getAll()
+    public function getAll($filters)
     {
-        return $this->conhecimentoRepository->getAll();
+        return $this->conhecimentoRepository->getAll($filters);
     }
 
     public function store($data)

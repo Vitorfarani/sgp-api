@@ -36,7 +36,7 @@ class SetorRepository implements BaseInterface
     {
         $setor = Setor::find($id);
 
-        $logicDelete = ["id"=>$id, "active" => 0, "deleted"=> 1];
+        $logicDelete = ["id"=>$id, "active" => 0, "deleted_at"=> 1];
         if ($setor) {
             $setor->update($logicDelete);
             return $setor;

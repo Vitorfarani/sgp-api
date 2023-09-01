@@ -17,7 +17,7 @@ class EmpresaController extends BaseController implements ControllerInterface
         $this->empresaService = $empresaService;
     }
 
-    public function getAll()
+    public function getAll(Request $request)
     {
         try {
             

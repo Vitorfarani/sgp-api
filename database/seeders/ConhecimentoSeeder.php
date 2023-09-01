@@ -16,7 +16,7 @@ class ConhecimentoSeeder extends Seeder
             'created_by' => 'Seeder',
             'updated_by' => 'Seeder',
             'active' => 1,
-            'deleted' => 0,
+            
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ]);
@@ -28,7 +28,7 @@ class ConhecimentoSeeder extends Seeder
             'created_by' => 'Seeder',
             'updated_by' => 'Seeder',
             'active' => 1,
-            'deleted' => 0,
+            
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ]);
@@ -40,12 +40,12 @@ class ConhecimentoSeeder extends Seeder
                 'nome' => 'Conhecimento ' . $i,
                 'descricao' => 'Descrição do Conhecimento ' . $i,
                 'dificuldade' => 3.5 + $i,
-                'classe_id' => $classeId,
-                'nivel_id' => $nivelId,
+                'conhecimento_classe_id' => $classeId,
+                'conhecimento_nivel_id' => $nivelId,
                 'created_by' => 'Seeder',
                 'updated_by' => 'Seeder',
                 'active' => 1,
-                'deleted' => 0,
+                
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ];

@@ -10,6 +10,7 @@ class CreateRelationships extends Migration
     {
         if (Schema::hasTable('afastamento')) $this->__table_afastamento();
         if (Schema::hasTable('colaborador')) $this->__table_colaborador();
+        if (Schema::hasTable('user')) $this->__table_user();
         if (Schema::hasTable('colaborador_conhecimento')) $this->__table_colaborador_conhecimento();
         if (Schema::hasTable('colaborador_vinculo_hist')) $this->__table_colaborador_vinculo_hist();
         if (Schema::hasTable('conhecimento')) $this->__table_conhecimento();
@@ -21,6 +22,7 @@ class CreateRelationships extends Migration
         if (Schema::hasTable('projeto_setor')) $this->__table_projeto_setor();
         if (Schema::hasTable('setor')) $this->__table_setor();
         if (Schema::hasTable('tarefa')) $this->__table_tarefa();
+        if (Schema::hasTable('tarefa_conhecimento')) $this->__table_tarefa_conhecimento();
         if (Schema::hasTable('tarefa_base')) $this->__table_tarefa_base();
         if (Schema::hasTable('tarefa_execucao')) $this->__table_tarefa_execucao();
         if (Schema::hasTable('tarefa_interrupcao')) $this->__table_tarefa_interrupcao();
@@ -41,6 +43,12 @@ class CreateRelationships extends Migration
         });
     }
 
+    public function __table_user()
+    {
+        Schema::table('user', function (Blueprint $table) {
+            $table->foreign('colaborador_id')->references('id')->on('colaborador');
+        });
+    }
     public function __table_colaborador()
     {
         Schema::table('colaborador', function (Blueprint $table) {
@@ -53,7 +61,7 @@ class CreateRelationships extends Migration
         Schema::table('colaborador_conhecimento', function (Blueprint $table) {
             $table->foreign('colaborador_id')->references('id')->on('colaborador');
             $table->foreign('conhecimento_id')->references('id')->on('conhecimento');
-            $table->foreign('nivel_id')->references('id')->on('conhecimento_nivel');
+            $table->foreign('conhecimento_nivel_id')->references('id')->on('conhecimento_nivel');
         });
     }
 
@@ -61,23 +69,23 @@ class CreateRelationships extends Migration
     {
         Schema::table('colaborador_vinculo_hist', function (Blueprint $table) {
 
-            $table->foreign('id_colaborador')->references('id')->on('colaborador');
-            $table->foreign('id_vinculo')->references('id')->on('vinculo');
+            $table->foreign('colaborador_id')->references('id')->on('colaborador');
+            $table->foreign('vinculo_id')->references('id')->on('vinculo');
         });
     }
 
     public function __table_conhecimento()
     {
         Schema::table('conhecimento', function (Blueprint $table) {
-            $table->foreign('classe_id')->references('id')->on('conhecimento_classe');
-            $table->foreign('nivel_id')->references('id')->on('conhecimento_nivel');
+            $table->foreign('conhecimento_classe_id')->references('id')->on('conhecimento_classe');
+            $table->foreign('conhecimento_nivel_id')->references('id')->on('conhecimento_nivel');
         });
     }
 
     public function __table_dias_trabalho()
     {
         Schema::table('dias_trabalho', function (Blueprint $table) {
-            $table->foreign('id_colaborador_vinculo_hist')->references('id')->on('colaborador_vinculo_hist');
+            $table->foreign('colaborador_vinculo_hist_id')->references('id')->on('colaborador_vinculo_hist');
         });
     }
 
@@ -95,7 +103,7 @@ class CreateRelationships extends Migration
             $table->foreign('cliente_id')->references('id')->on('cliente');
             $table->foreign('setor_cliente_id')->references('id')->on('setor');
             $table->foreign('projeto_status_id')->references('id')->on('projeto_status');
-            $table->foreign('fase_id')->references('id')->on('projeto_fase');
+            $table->foreign('projeto_fase_id')->references('id')->on('projeto_fase');
         });
     }
 
@@ -126,8 +134,8 @@ class CreateRelationships extends Migration
     public function __table_setor()
     {
         Schema::table('setor', function (Blueprint $table) {
-            $table->foreign('responsavel')->references('id')->on('colaborador');
-            $table->foreign('subordinacao')->references('id')->on('setor');
+            $table->foreign('responsavel_id')->references('id')->on('colaborador');
+            $table->foreign('subordinacao_id')->references('id')->on('setor');
         });
     }
 
@@ -137,12 +145,17 @@ class CreateRelationships extends Migration
 
             $table->foreign('projeto_id')->references('id')->on('projeto');
             $table->foreign('tarefa_base_id')->references('id')->on('tarefa_base');
-            $table->foreign('conhecimento_id')->references('id')->on('conhecimento');
             $table->foreign('status_id')->references('id')->on('status');
             $table->foreign('dificuldade_id')->references('id')->on('tarefa_dificuldade');
         });
     }
-
+    public function __table_tarefa_conhecimento()
+    {
+        Schema::table('tarefa_conhecimento', function (Blueprint $table) {
+            $table->foreign('tarefa_id')->references('id')->on('tarefa');
+            $table->foreign('conhecimento_id')->references('id')->on('conhecimento');
+        });
+    }
     public function __table_tarefa_base()
     {
         Schema::table('tarefa_base', function (Blueprint $table) {
@@ -170,9 +183,9 @@ class CreateRelationships extends Migration
     public function __table_vinculo()
     {
         Schema::table('vinculo', function (Blueprint $table) {
-            $table->foreign('id_empresa')->references('id')->on('empresa');
-            $table->foreign('id_funcao')->references('id')->on('funcao');
-            $table->foreign('id_setor')->references('id')->on('setor');
+            $table->foreign('empresa_id')->references('id')->on('empresa');
+            $table->foreign('funcao_id')->references('id')->on('funcao');
+            $table->foreign('setor_id')->references('id')->on('setor');
         });
     }
 

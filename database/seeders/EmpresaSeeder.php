@@ -18,7 +18,7 @@ class EmpresaSeeder extends Seeder
                 'created_by' => 'Seeder '.$i,
                 'updated_by' => 'Seeder '.$i,
                 'active' => 1,
-                'deleted' => 0,
+                
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ];

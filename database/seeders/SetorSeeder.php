@@ -14,24 +14,24 @@ class SetorSeeder extends Seeder
             [
                 'nome' => 'Setor A',
                 'sigla' => 'SA',
-                'responsavel' => rand(11,15), // Substitua pelo ID real de um colaborador
-                'subordinacao' => null,
+                'responsavel_id' => rand(1,5), // Substitua pelo ID real de um colaborador
+                'subordinacao_id' => null,
                 'created_by' => 'Seeder',
                 'updated_by' => 'Seeder',
                 'active' => 1,
-                'deleted' => 0,
+                
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ],
             [
                 'nome' => 'Setor B',
                 'sigla' => 'SB',
-                'responsavel' => rand(11,15), // Substitua pelo ID real de um colaborador
-                'subordinacao' => null,
+                'responsavel_id' => rand(1,5), // Substitua pelo ID real de um colaborador
+                'subordinacao_id' => null,
                 'created_by' => 'Seeder',
                 'updated_by' => 'Seeder',
                 'active' => 1,
-                'deleted' => 0,
+                
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ]

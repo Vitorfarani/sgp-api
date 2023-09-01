@@ -36,7 +36,7 @@ class EmpresaRepository implements BaseInterface
     {
         $empresa = Empresa::find($id);
 
-        $logicDelete = ["id"=>$id, "active" => 0, "deleted"=> 1];
+        $logicDelete = ["id"=>$id, "active" => 0, "deleted_at"=> 1];
         if ($empresa) {
             $empresa->update($logicDelete);
             return $empresa;

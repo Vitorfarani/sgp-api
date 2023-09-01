@@ -17,5 +17,9 @@
     # Handle Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteRule ^ index.php [L]
+    ## Para rodar no xammp ou laragom
+    # RewriteRule ^ index.php [L]
+    
+    ## Para rodar no symfony serve
+    RewriteRule ^ /index.php [L]
 </IfModule>

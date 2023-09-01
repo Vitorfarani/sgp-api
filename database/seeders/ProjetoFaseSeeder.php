@@ -12,20 +12,20 @@ class ProjetoFaseSeeder extends Seeder
     {
         $fases = [
             [
-                'descricao' => 'Fase 1',
+                'nome' => 'Fase 1',
                 'created_by' => 'Seeder',
                 'updated_by' => 'Seeder',
                 'active' => 1,
-                'deleted' => 0,
+                
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ],
             [
-                'descricao' => 'Fase 2',
+                'nome' => 'Fase 2',
                 'created_by' => 'Seeder',
                 'updated_by' => 'Seeder',
                 'active' => 1,
-                'deleted' => 0,
+                
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ],

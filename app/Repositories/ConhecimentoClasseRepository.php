@@ -36,7 +36,7 @@ class ConhecimentoClasseRepository implements BaseInterface
     {
         $conhecimentoClasse = ConhecimentoClasse::find($id);
 
-        $logicDelete = ["id"=>$id, "active" => 0, "deleted"=> 1];
+        $logicDelete = ["id"=>$id, "active" => 0, "deleted_at"=> 1];
         if ($conhecimentoClasse) {
             $conhecimentoClasse->update($logicDelete);
             return $conhecimentoClasse;

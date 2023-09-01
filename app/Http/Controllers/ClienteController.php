@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\ClienteService;
 use Laravel\Lumen\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use App\Interfaces\ControllerInterface;
+use App\Services\ClienteService;
+use Exception;
 
 class ClienteController extends BaseController implements ControllerInterface
 {
@@ -17,10 +18,16 @@ class ClienteController extends BaseController implements ControllerInterface
         $this->clienteService = $clienteService;
     }
 
-    public function getAll()
+    public function getAll(Request $request)
     {
-        $data = $this->clienteService->getAll();
-        return response()->json(["cliente" => $data], 200);
+        try {
+         
+            $data = $this->clienteService->getAll();
+
+            return $this->createApiResponse($data);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
+        }
     }
 
     public function store(Request $request)
@@ -28,13 +35,13 @@ class ClienteController extends BaseController implements ControllerInterface
         try {
             
             $store = $this->clienteService->store($request->all());
+
+            if(!$store) throw new Exception("Falha no cadastro.", 400);
             
-            if($store) return response()->json(["error" => false, "msg" => "Cliente Inserido com Sucesso.", "cliente" => $store], 200);
-            return false;
+            return $this->createApiResponse(["message" => "Cliente Inserido com Sucesso.", "cliente" => $store]);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
 
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
         }
     }
 
@@ -43,14 +50,13 @@ class ClienteController extends BaseController implements ControllerInterface
         try {
             
             $show = $this->clienteService->show($id);
-            
-            if($show) return response()->json(["error" => false, "msg" => "", "cliente" => $show], 200);
 
-            return response()->json(["error" => true, "msg" => "Cliente Não Encontrado.", "cliente" => $show], 404);;
+            if(!$show) throw new Exception("Cliente não encontrado.", 404);
 
-        } catch (\Throwable $th) {
+            return $this->createApiResponse($show);
 
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 
@@ -59,15 +65,12 @@ class ClienteController extends BaseController implements ControllerInterface
         try {
             
             $update = $this->clienteService->update($id, $request->all());
+
+            if(!$update) throw new Exception("Falha na atualização.", 400);
             
-            if($update) return response()->json(["error" => false, "msg" => "Cliente Atualizado com Sucesso.", "cliente" => $update], 200);
-
-            return response()->json(["error" => true, "msg" => "Não foi Possível Atualizar. Cliente não encontrado."], 404);
-
-
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+            return $this->createApiResponse(["message" => "Cliente Atualizado com Sucesso.", "cliente" => $update]);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 
@@ -75,16 +78,14 @@ class ClienteController extends BaseController implements ControllerInterface
     {
         try {
             
-            $delete = $this->clienteService->delete($id, array());
+            $delete = $this->clienteService->delete($id);
             
-            if($delete) return response()->json(["error" => false, "msg" => "Cliente Removido com Sucesso.", "cliente" => $delete['id']], 200);
+            if(!$delete) throw new Exception("Não foi possível excluir esse cliente", 400);
+            
+            return $this->createApiResponse(["message" => "Cliente excluído com Sucesso.", "cliente" => $delete]);
 
-            return response()->json(["error" => true, "msg" => "Não foi Possível Excluir. Cliente não encontrado."], 404);
-
-
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 }

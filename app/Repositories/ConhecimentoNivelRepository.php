@@ -36,7 +36,7 @@ class ConhecimentoNivelRepository implements BaseInterface
     {
         $conhecimentoNivel = ConhecimentoNivel::find($id);
 
-        $logicDelete = ["id"=>$id, "active" => 0, "deleted"=> 1];
+        $logicDelete = ["id"=>$id, "active" => 0, "deleted_at"=> 1];
         if ($conhecimentoNivel) {
             $conhecimentoNivel->update($logicDelete);
             return $conhecimentoNivel;

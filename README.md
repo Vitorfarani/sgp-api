@@ -53,12 +53,12 @@ CACHE_DRIVER=file
 QUEUE_CONNECTION=sync
 ```
 
-### Rodar as migrations
+### Rodar as migrations e seeds
 
 Vá até o diretório raiz do projeto e execute:
 
 ```sh
-php artisan migrate
+php artisan migrate:fresh --seed
 ```
 
 ### Crie sua Chave JWT para assinar sua autenticação
@@ -85,9 +85,4 @@ rode localhost
 ```sh
 symfony server
 ```
-
-### Próximo passo (em desenvolvimento)
-1. criação das migrations (ok)
-2. criação dos relacionamentos entre as entidades usando as migrations inserindo as chaves e indices nas tabelas
-
 

@@ -22,7 +22,6 @@ class ColaboradorSeeder extends Seeder
                 'created_by' => 'Seeder',
                 'updated_by' => 'Seeder',
                 'active' => 1,
-                'deleted' => 0,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ];

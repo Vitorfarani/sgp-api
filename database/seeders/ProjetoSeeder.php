@@ -16,7 +16,7 @@ class ProjetoSeeder extends Seeder
                 'cliente_id' => rand(1, 5), // Substitua pelos IDs reais de clientes
                 'setor_cliente_id' => rand(1, 2), // Substitua pelos IDs reais de setores
                 'projeto_status_id' => null, // Substitua pelos IDs reais de status de projeto
-                'fase_id' => rand(1, 2), // Substitua pelos IDs reais de fases de projeto
+                'projeto_fase_id' => rand(1, 2), // Substitua pelos IDs reais de fases de projeto
                 'contato_nome' => 'Contato ' . $i,
                 'contato_email' => 'contato' . $i . '@exemplo.com',
                 'contato_telefone' => '123456789' . $i,
@@ -32,7 +32,7 @@ class ProjetoSeeder extends Seeder
                 'created_by' => 'Seeder',
                 'updated_by' => 'Seeder',
                 'active' => 1,
-                'deleted' => 0,
+                
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ];
