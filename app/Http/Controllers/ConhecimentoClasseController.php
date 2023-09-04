@@ -31,12 +31,12 @@ class ConhecimentoClasseController extends BaseController implements ControllerI
     public function store(Request $request)
     {   
         try {
-            
+
             $store = $this->conhecimentoClasseService->store($request->all());
 
-            if(!$store) throw new Exception("Falha no cadastro.", 400);
+            if($store['error']) return $this->createApiResponse($store, 422);
             
-            return $this->createApiResponse(["message" => "Classe de Conhecimento Inserido com Sucesso.", "conhecimento_classe" => $store]);
+            return $this->createApiResponse(["message" => "Classe de Conhecimento Inserida com Sucesso.", "conhecimento_classe" => $store], 200);
         } catch (\Throwable | \Exception $e) {
             return $this->createApiErrorResponse($e);
 
@@ -64,7 +64,7 @@ class ConhecimentoClasseController extends BaseController implements ControllerI
             
             $update = $this->conhecimentoClasseService->update($id, $request->all());
 
-            if(!$update) throw new Exception("Falha na atualização.", 400);
+            if($update['error']) return $this->createApiResponse($update, 422);
             
             return $this->createApiResponse(["message" => "Classe de Conhecimento Atualizada com Sucesso.", "conhecimento_classe" => $update]);
         } catch (\Throwable | \Exception $e) {

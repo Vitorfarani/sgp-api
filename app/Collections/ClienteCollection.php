@@ -49,7 +49,7 @@ class ClienteCollection extends Collection
 
         return [
             'error' => false,
-            'dados_validos' => $this->items,
+            'valid_data' => $this->items,
         ];
     }
 }

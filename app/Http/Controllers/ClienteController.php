@@ -27,7 +27,6 @@ class ClienteController extends BaseController implements ControllerInterface
             return $this->createApiErrorResponse($e);
         }
     }
-    
 
     public function store(Request $request)
     {   
@@ -35,15 +34,12 @@ class ClienteController extends BaseController implements ControllerInterface
             
             $store = $this->clienteService->store($request->all());
 
-            if($store['error']){
-                
-                return $this->createApiResponse($store);
-            }
+            if($store['error']) return $this->createApiResponse($store, 422);
             
             return $this->createApiResponse(["message" => "Cliente Inserido com Sucesso.", "cliente" => $store]);
+
         } catch (\Throwable | \Exception $e) {
             return $this->createApiErrorResponse($e);
-
         }
     }
 
@@ -67,10 +63,11 @@ class ClienteController extends BaseController implements ControllerInterface
         try {
             
             $update = $this->clienteService->update($id, $request->all());
-
-            if(!$update) throw new Exception("Falha na atualização.", 400);
+            
+            if($update['error']) return $this->createApiResponse($update, 422);
             
             return $this->createApiResponse(["message" => "Cliente Atualizado com Sucesso.", "cliente" => $update]);
+
         } catch (\Throwable | \Exception $e) {
             return $this->createApiErrorResponse($e);
         }
