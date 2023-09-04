@@ -35,7 +35,10 @@ class ClienteController extends BaseController implements ControllerInterface
             
             $store = $this->clienteService->store($request->all());
 
-            if(!$store) throw new Exception("Falha no cadastro.", 400);
+            if($store['error']){
+                
+                return $this->createApiResponse($store);
+            }
             
             return $this->createApiResponse(["message" => "Cliente Inserido com Sucesso.", "cliente" => $store]);
         } catch (\Throwable | \Exception $e) {
