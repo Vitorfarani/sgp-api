@@ -3,10 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Services\EmpresaService;
-use Laravel\Lumen\Routing\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use App\Interfaces\ControllerInterface;
+use Exception;
 
 class EmpresaController extends BaseController implements ControllerInterface
 {
@@ -20,16 +19,12 @@ class EmpresaController extends BaseController implements ControllerInterface
     public function getAll(Request $request)
     {
         try {
-            
-            $data = $this->empresaService->getAll();
-            
-            if($data) return response()->json(["error"=> false, "msg" =>"", "empresa" => $data], 200);
+            $filters = $this->bindFilters($request);
+            $data = $this->empresaService->getAll($filters);
 
-            return response()->json(["error" => true, "msg" => "Não há registros a serem exibidos.", "empresa" => []], 404);
-
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+            return $this->createApiResponse($data);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 
@@ -38,13 +33,13 @@ class EmpresaController extends BaseController implements ControllerInterface
         try {
             
             $store = $this->empresaService->store($request->all());
+
+            if($store['error']) return $this->createApiResponse($store, 422);
             
-            if($store) return response()->json(["error" => false, "msg" => "Empresa Inserida com Sucesso.", "empresa" => $store], 200);
-            return false;
+            return $this->createApiResponse(["message" => "Empresa Inserida com Sucesso.", "empresa" => $store]);
 
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 
@@ -53,14 +48,13 @@ class EmpresaController extends BaseController implements ControllerInterface
         try {
             
             $show = $this->empresaService->show($id);
-            
-            if($show) return response()->json(["error" => false, "msg" => "", "empresa" => $show], 200);
 
-            return response()->json(["error" => true, "msg" => "Empresa Não Encontrada.", "empresa" => $show], 404);;
+            if(!$show) throw new Exception("Empresa não encontrada.", 404);
 
-        } catch (\Throwable $th) {
+            return $this->createApiResponse($show);
 
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 
@@ -70,14 +64,12 @@ class EmpresaController extends BaseController implements ControllerInterface
             
             $update = $this->empresaService->update($id, $request->all());
             
-            if($update) return response()->json(["error" => false, "msg" => "Empresa Atualizado com Sucesso.", "empresa" => $update], 200);
+            if($update['error']) return $this->createApiResponse($update, 422);
+            
+            return $this->createApiResponse(["message" => "Empresa Atualizada com Sucesso.", "empresa" => $update]);
 
-            return response()->json(["error" => true, "msg" => "Não foi Possível Atualizar. Empresa não encontrada."], 404);
-
-
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 
@@ -85,16 +77,13 @@ class EmpresaController extends BaseController implements ControllerInterface
     {
         try {
             
-            $delete = $this->empresaService->delete($id, array());
+            $delete = $this->empresaService->delete($id);
+            if(!$delete) throw new Exception("Não foi possível excluir. Não encontrado.", 400);
             
-            if($delete) return response()->json(["error" => false, "msg" => "Empresa Removida com Sucesso.", "empresa" => $delete['id']], 200);
+            return $this->createApiResponse(["message" => "Empresa excluída com Sucesso.", "empresa" => $delete]);
 
-            return response()->json(["error" => true, "msg" => "Não foi Possível Excluir. Empresa não encontrada."], 404);
-
-
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
 }
