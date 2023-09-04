@@ -1,42 +1,81 @@
-<?php 
+<?php
 
 namespace App\Services;
 
 use App\Collections\SetorCollection;
 use App\Interfaces\BaseInterface;
-use App\Repositories\SetorRepository;
+use App\Models\SetorModel;
+use Exception;
 
-class SetorService implements BaseInterface
+class SetorService extends AbstractService implements BaseInterface
 {
-    protected $setorRepository;
+    protected $setorModel;
 
-    public function __construct(SetorRepository $setorRepository)
+    public function __construct(SetorModel $setorModel)
     {
-        $this->setorRepository = $setorRepository;
+        $this->setorModel = $setorModel;
     }
 
-    public function getAll()
+    public function getAll($filters)
     {
-        return $this->setorRepository->getAll();
-    }
+        $searchColumns = [
+            'nome',
+            'sigla',
+            'telefone',
+            'responsavel',
+            'subordinacao'
+        ];
+        $sortableColumns = [
+            'nome',
+            'sigla',
+            'responsavel',
+            'subordinacao'
+        ];
 
-    public function store($data)
+        $query = $this->setorModel::query();
+
+        $this->filterActives($query, $filters);
+        $this->applySearch($query, $filters, $searchColumns);
+        $this->applyOrder($query, $filters, $sortableColumns);
+
+        return $query->paginate($filters['perPage']);
+    }
+    public function store(array $data)
     {
-        return $this->setorRepository->store($data);
+        $setorCollection = new SetorCollection($data);
+        $validateResult = $setorCollection->validateData();
+
+        if ($validateResult['error'])
+            return $validateResult;
+
+        return $this->setorModel::create($validateResult['valid_data']);
     }
 
     public function show($id)
     {
-        return $this->setorRepository->show($id);
+        $setor = $this->setorModel::find($id);
+        if (!$setor)
+            throw new Exception("Setor não encontrado", 404);
+        return $setor;
     }
 
-    public function update($id, $data)
+    public function update($id, array $data)
     {
-        return $this->setorRepository->update($id, $data);
+        $setorCollection = new SetorCollection($data);
+        $validateResult = $setorCollection->validateData();
+
+        if ($validateResult['error'])
+            return $validateResult;
+
+        $setor = $this->setorModel::find($id);
+        if ($setor)
+            $setor->update($validateResult['valid_data']);
+
+        return $this->show($id);
     }
 
     public function delete($id)
     {
-        return $this->setorRepository->delete($id);
+        return $this->setorModel::find($id)->delete();
     }
 }

@@ -16,84 +16,90 @@ class SetorController extends BaseController implements ControllerInterface
         $this->setorService = $setorService;
     }
 
+
+
+
     public function getAll(Request $request)
     {
+        var_dump($this->bindFilters($request));die;
+
         try {
-            
-            $data = $this->setorService->getAll();
-            
-            if($data) return response()->json(["error"=> false, "msg" =>"", "setor" => $data], 200);
+            $filters = $this->bindFilters($request);
+            $data = $this->setorService->getAll($filters);
 
-            return response()->json(["error" => true, "msg" => "Não há registros a serem exibidos.", "setor" => []], 404);
-
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+            return $this->createApiResponse($data);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
+    
+
 
     public function store(Request $request)
-    {   
+    {
         try {
-            
+
             $store = $this->setorService->store($request->all());
-            
-            if($store) return response()->json(["error" => false, "msg" => "Setor Inserido com Sucesso.", "setor" => $store], 200);
-            return false;
 
-        } catch (\Throwable $th) {
+            if ($store['error'])
+                return $this->createApiResponse($store, 422);
 
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+            return $this->createApiResponse(["message" => "Setor Inserido com Sucesso.", "setor" => $store], 200);
+
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
-
     public function show($id)
     {
         try {
-            
+
             $show = $this->setorService->show($id);
-            
-            if($show) return response()->json(["error" => false, "msg" => "", "setor" => $show], 200);
 
-            return response()->json(["error" => true, "msg" => "Setor Não Encontrado.", "setor" => $show], 404);;
+            if (!$show)
+                throw new Exception("Setor não encontrado.", 404);
 
-        } catch (\Throwable $th) {
+            return $this->createApiResponse($show);
 
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
+
+
 
     public function update($id, Request $request)
     {
         try {
-            
+
             $update = $this->setorService->update($id, $request->all());
-            
-            if($update) return response()->json(["error" => false, "msg" => "Setor Atualizado com Sucesso.", "setor" => $update], 200);
 
-            return response()->json(["error" => true, "msg" => "Não foi Possível Atualizar. Setor não encontrado."], 404);
+            if ($update['error'])
+                return $this->createApiResponse($update, 422);
 
+            return $this->createApiResponse(["message" => "Setor Atualizado com Sucesso.", "setor" => $update]);
 
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
+
+
 
     public function delete($id)
     {
         try {
-            
-            $delete = $this->setorService->delete($id, array());
-            
-            if($delete) return response()->json(["error" => false, "msg" => "Setor Removido com Sucesso.", "setor" => $delete['id']], 200);
 
-            return response()->json(["error" => true, "msg" => "Não foi Possível Excluir. Setor não encontrado."], 404);
+            $delete = $this->setorService->delete($id);
+            if (!$delete)
+                throw new Exception("Não foi possível excluir esse setor", 400);
 
+            return $this->createApiResponse(["message" => "Setor excluído com Sucesso.", "setor" => $delete]);
 
-        } catch (\Throwable $th) {
-
-            return response()->json(["error" => true, "msg" => $th->getMessage()], 500);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
         }
     }
+
+
 }
