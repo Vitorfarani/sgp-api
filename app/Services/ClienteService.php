@@ -20,11 +20,14 @@ class ClienteService extends AbstractService implements BaseInterface
     {
         $searchColumns = [
             'nome',
-            'descricao'
+            'email',
+            'telefone',
+            'responsavel'
         ];
         $sortableColumns = [
             'nome',
-            'descricao'
+            'email',
+            'responsavel'
         ];
 
         $query = $this->clienteModel::query();
@@ -43,7 +46,7 @@ class ClienteService extends AbstractService implements BaseInterface
 
         if ($validateResult['error']) return $validateResult;
 
-        return $this->clienteModel::create($validateResult['dados_validos']);
+        return $this->clienteModel::create($validateResult['valid_data']);
     }
 
     public function show($id)
@@ -55,10 +58,14 @@ class ClienteService extends AbstractService implements BaseInterface
 
     public function update($id, array $data)
     {
-        $cliente = $this->clienteModel::find($id);
-        if (!$cliente) throw new Exception("Cliente não encontrado", 404);
+        $clienteCollection = new ClienteCollection($data);
+        $validateResult = $clienteCollection->validateData();
 
-        $cliente->update($data);
+        if ($validateResult['error']) return $validateResult;
+        
+        $cliente = $this->clienteModel::find($id);
+        if($cliente) $cliente->update($validateResult['valid_data']); 
+
         return $this->show($id);
     }
 

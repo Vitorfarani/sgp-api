@@ -3,8 +3,10 @@
 namespace App\Collections;
 
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Validator;
 
-class EmpresaCollection extends Collection
+
+class ConhecimentoClasseCollection extends Collection
 {
     public function __construct($items = [])
     {
@@ -13,11 +15,37 @@ class EmpresaCollection extends Collection
 
     //exemplo de metodo para tratar os dados da entidade
     //Collection serve para validar os dados. Deve ser chamada no SERVICE.
-    public function getNomeMaiusculo()
+    public function metodoExemploCollectionObject()
     {
         return $this->map(function ($cliente) {
             $cliente['nome'] = ucfirst($cliente['nome']);
             return $cliente;
         });
+    }
+
+    public function validateData()
+    {
+        $regras = ['nome' => 'required|string|max:155'];
+
+        $mensagens = [
+            'required' => 'O campo :attribute é obrigatório.',
+            'max' => 'O campo :attribute não pode ter mais de :max caracteres.',
+            'email' => 'O campo :attribute deve ser um endereço de e-mail válido.',
+        ];
+
+        $validador = Validator::make($this->items, $regras, $mensagens);
+
+        if ($validador->fails()) {
+            return [
+                'error' => true,
+                'message' => 'Os dados fornecidos não são válidos.',
+                'errors' => $validador->errors(),
+            ];
+        }
+
+        return [
+            'error' => false,
+            'valid_data' => $this->items,
+        ];
     }
 }
