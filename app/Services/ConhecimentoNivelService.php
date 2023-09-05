@@ -50,9 +50,9 @@ class ConhecimentoNivelService extends AbstractService implements BaseInterface
 
     public function show($id)
     {
-        $conhecimentoClasse = $this->conhecimentoNivelModel::find($id);
-        if (!$conhecimentoClasse) throw new Exception("Classe de Conhecimento não encontrada", 404);
-        return $conhecimentoClasse;
+        $conhecimentoNivel = $this->conhecimentoNivelModel::find($id);
+        if (!$conhecimentoNivel) throw new Exception("Classe de Conhecimento não encontrada", 404);
+        return $conhecimentoNivel;
     }
 
     public function update($id, array $data)
@@ -62,8 +62,8 @@ class ConhecimentoNivelService extends AbstractService implements BaseInterface
 
         if ($validateResult['error']) return $validateResult;
         
-        $conhecimentoClasse = $this->conhecimentoNivelModel::find( (int) $id);
-        if($conhecimentoClasse) $conhecimentoClasse->update($validateResult['valid_data']); 
+        $conhecimentoNivel = $this->conhecimentoNivelModel::find( (int) $id);
+        if($conhecimentoNivel) $conhecimentoNivel->update($validateResult['valid_data']); 
 
         return $this->show($id);
     }

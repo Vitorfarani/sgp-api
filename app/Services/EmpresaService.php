@@ -51,9 +51,9 @@ class EmpresaService extends AbstractService implements BaseInterface
 
     public function show($id)
     {
-        $cliente = $this->empresa::find($id);
-        if (!$cliente) throw new Exception("Cliente não encontrado", 404);
-        return $cliente;
+        $empresa = $this->empresa::find($id);
+        if (!$empresa) throw new Exception("Cliente não encontrado", 404);
+        return $empresa;
     }
 
     public function update($id, array $data)
@@ -63,8 +63,8 @@ class EmpresaService extends AbstractService implements BaseInterface
 
         if ($validateResult['error']) return $validateResult;
         
-        $cliente = $this->empresa::find($id);
-        if($cliente) $cliente->update($validateResult['valid_data']); 
+        $empresa = $this->empresa::find($id);
+        if($empresa) $empresa->update($validateResult['valid_data']); 
 
         return $this->show($id);
     }

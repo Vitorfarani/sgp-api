@@ -45,9 +45,9 @@ class ProjetoConhecimentoService extends AbstractService implements BaseInterfac
 
     public function show($id)
     {
-        $conhecimento = $this->projetoConhecimento::find($id);
-        if (!$conhecimento) throw new Exception("Classe de Conhecimento não encontrada", 404);
-        return $conhecimento;
+        $projetoConhecimento = $this->projetoConhecimento::find($id);
+        if (!$projetoConhecimento) throw new Exception("Classe de Conhecimento não encontrada", 404);
+        return $projetoConhecimento;
     }
 
     public function update($id, array $data)
@@ -57,8 +57,8 @@ class ProjetoConhecimentoService extends AbstractService implements BaseInterfac
 
         if ($validateResult['error']) return $validateResult;
         
-        $conhecimento = $this->projetoConhecimento::find( (int) $id);
-        if($conhecimento) $conhecimento->update($validateResult['valid_data']); 
+        $projetoConhecimento = $this->projetoConhecimento::find( (int) $id);
+        if($projetoConhecimento) $projetoConhecimento->update($validateResult['valid_data']);
 
         return $this->show($id);
     }

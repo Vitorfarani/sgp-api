@@ -49,9 +49,18 @@ class ProjetoService extends AbstractService implements BaseInterface
 
     public function show($id)
     {
-        $conhecimento = $this->projetoModel::find($id);
-        if (!$conhecimento) throw new Exception("Classe de Conhecimento não encontrada", 404);
-        return $conhecimento;
+        $projeto = $this->projetoModel::find($id);
+        $projeto->load([
+            'cliente',
+            'projetoFase',
+            'projetoStatus',
+            'projetoSetor',
+            'projetoResponsavel',
+            'projetoConhecimento'
+        ]);
+        if (!$projeto) throw new Exception("Não encontrado", 404);
+        
+        return $projeto;
     }
 
     public function update($id, array $data)
@@ -61,8 +70,9 @@ class ProjetoService extends AbstractService implements BaseInterface
 
         if ($validateResult['error']) return $validateResult;
         
-        $conhecimento = $this->projetoModel::find( (int) $id);
-        if($conhecimento) $conhecimento->update($validateResult['valid_data']); 
+        $projeto = $this->projetoModel::find( (int) $id);
+        
+        if($projeto) $projeto->update($validateResult['valid_data']); 
 
         return $this->show($id);
     }
