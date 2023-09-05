@@ -22,6 +22,7 @@ abstract class AbstractService
             }
         });
     }
+
     public function applyOrder(Builder $query, $filters, array $sortableColumns = ['id']): void
     {
         if (
@@ -33,6 +34,7 @@ abstract class AbstractService
             $query->orderBy($filters['sortedColumn'], $filters['sortOrder']);
         }
     }
+    
     public function filterActives(Builder $query, $filters): void
     {
         if (isset($filters['active'])) {

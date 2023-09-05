@@ -45,12 +45,13 @@ class AuthController extends BaseController
         $token_auth = [
           'access_token' => $token,
           'token_type' => 'bearer',
-          'expires_in' => auth()->factory()->getTTL() * 60
+          'expires_in' => auth()->factory()->getTTL() * 30
         ];
       } else {
         throw new Exception("Usuário não encontrado.", 404);
       }
       return $this->createApiResponse(['token' => $token_auth, 'user' => $user]);
+      
     } catch (\Throwable | JWTException | \Exception | Handler $e) {
       return $this->createApiResponse(['type' => 'Error', 'message' => $e->getMessage()], $e->getCode());
     }

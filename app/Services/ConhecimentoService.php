@@ -1,43 +1,69 @@
-<?php 
+<?php
 
 namespace App\Services;
 
 use App\Collections\ConhecimentoCollection;
 use App\Interfaces\BaseInterface;
-use App\Repositories\ConhecimentoRepository;
+use App\Models\ConhecimentoModel;
+use Exception;
 
-class ConhecimentoService implements BaseInterface
+class ConhecimentoService extends AbstractService implements BaseInterface
 {
-    protected $conhecimentoRepository;
+    protected $conhecimentoModel;
 
-    public function __construct(ConhecimentoRepository $conhecimentoRepository)
+    public function __construct(ConhecimentoModel $conhecimentoModel)
     {
-        $this->conhecimentoRepository = $conhecimentoRepository;
+        $this->conhecimentoModel = $conhecimentoModel;
     }
 
     public function getAll($filters)
     {
-        return $this->conhecimentoRepository->getAll($filters);
+        $searchColumns = ['nome', 'descricao', 'dificuldade', 'conhecimento_classe_id', 'conhecimento_nivel_id'];
+        $sortableColumns = ['nome', 'descricao', 'dificuldade', 'conhecimento_classe_id', 'conhecimento_nivel_id'];
+
+        $query = $this->conhecimentoModel::query()
+            ->with('conhecimentoClasse')
+            ->with('conhecimentoNivel');
+
+        $this->filterActives($query, $filters);
+        $this->applySearch($query, $filters, $searchColumns);
+        $this->applyOrder($query, $filters, $sortableColumns);
+
+        return $query->paginate($filters['perPage']);
     }
 
-    public function store($data)
+    public function store(array $data)
     {
-        //$clienteCollection = new ClienteCollection($data);
-        return $this->conhecimentoRepository->store($data);
+        $conhecimentoCollection = new ConhecimentoCollection($data);
+        $validateResult = $conhecimentoCollection->validateData();
+
+        if ($validateResult['error']) return $validateResult;
+
+        return $this->conhecimentoModel::create($validateResult['valid_data']);
     }
 
     public function show($id)
     {
-        return $this->conhecimentoRepository->show($id);
+        $conhecimento = $this->conhecimentoModel::find($id);
+        if (!$conhecimento) throw new Exception("Classe de Conhecimento não encontrada", 404);
+        return $conhecimento;
     }
 
     public function update($id, array $data)
     {
-        return $this->conhecimentoRepository->update($id, $data);
+        $conhecimentoCollection = new ConhecimentoCollection($data);
+        $validateResult = $conhecimentoCollection->validateData();
+
+        if ($validateResult['error']) return $validateResult;
+        
+        $conhecimento = $this->conhecimentoModel::find( (int) $id);
+        if($conhecimento) $conhecimento->update($validateResult['valid_data']); 
+
+        return $this->show($id);
     }
 
     public function delete($id)
     {
-        return $this->conhecimentoRepository->delete($id);
+        return $this->conhecimentoModel::find($id)->delete();
     }
 }

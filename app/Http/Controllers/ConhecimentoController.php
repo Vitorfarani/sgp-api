@@ -21,7 +21,7 @@ class ConhecimentoController extends BaseController implements ControllerInterfa
         try {
             $filters = $this->bindFilters($request);
             $data = $this->conhecimentoService->getAll($filters);
-            
+
             return $this->createApiResponse($data);
         } catch (\Throwable | \Exception $e) {
             return $this->createApiErrorResponse($e);
@@ -31,14 +31,15 @@ class ConhecimentoController extends BaseController implements ControllerInterfa
     public function store(Request $request)
     {   
         try {
-            
+
             $store = $this->conhecimentoService->store($request->all());
 
-            if(!$store) throw new Exception("Falha no cadastro.", 400);
+            if($store['error']) return $this->createApiResponse($store, 422);
             
-            return $this->createApiResponse(["message" => "Conhecimento Inserido com Sucesso.", "conhecimento" => $store]);
+            return $this->createApiResponse(["message" => "Conhecimento Inserido com Sucesso.", "conhecimento" => $store], 200);
         } catch (\Throwable | \Exception $e) {
             return $this->createApiErrorResponse($e);
+
         }
     }
 
@@ -48,7 +49,7 @@ class ConhecimentoController extends BaseController implements ControllerInterfa
             
             $show = $this->conhecimentoService->show($id);
 
-            if(!$show) throw new Exception("Conhecimento não encontrado.", 200);
+            if(!$show) throw new Exception("Conhecimento não Encontrado.", 404);
 
             return $this->createApiResponse($show);
 
@@ -63,7 +64,7 @@ class ConhecimentoController extends BaseController implements ControllerInterfa
             
             $update = $this->conhecimentoService->update($id, $request->all());
 
-            if(!$update) throw new Exception("Falha na atualização.", 400);
+            if($update['error']) return $this->createApiResponse($update, 422);
             
             return $this->createApiResponse(["message" => "Conhecimento Atualizado com Sucesso.", "conhecimento" => $update]);
         } catch (\Throwable | \Exception $e) {
@@ -76,10 +77,9 @@ class ConhecimentoController extends BaseController implements ControllerInterfa
         try {
             
             $delete = $this->conhecimentoService->delete($id);
+            if(!$delete) throw new Exception("Não foi Possível Excluir. Conhecimento não encontrado.", 400);
             
-            if(!$delete) throw new Exception("Não foi possível excluir esse conhecimento", 400);
-            
-            return $this->createApiResponse(["message" => "Conhecimento excluído com Sucesso."]);
+            return $this->createApiResponse(["message" => "Conhecimento Removido com Sucesso."]);
 
         } catch (\Throwable | \Exception $e) {
             return $this->createApiErrorResponse($e);
