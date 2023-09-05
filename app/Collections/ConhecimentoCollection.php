@@ -44,7 +44,7 @@ class ConhecimentoCollection extends Collection
             return [
                 'error' => true,
                 'message' => 'Os dados fornecidos não são válidos.',
-                'errors' => $validador->errors(),
+                'errors' => $validador->errors()
             ];
         }
 

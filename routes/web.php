@@ -97,6 +97,35 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
             $router->put('/update/{id}', 'ConhecimentoNivelController@update');
             $router->delete('/delete/{id}', 'ConhecimentoNivelController@delete');
         });
-
+        
+        //Projeto
+        $router->group(['prefix' => 'projeto'], function ($router) {
+        
+            $router->get('/', 'ProjetoController@getAll');
+            $router->post('/store', 'ProjetoController@store');
+            $router->get('/show/{id}', 'ProjetoController@show');
+            $router->put('/update/{id}', 'ProjetoController@update');
+            $router->delete('/delete/{id}', 'ProjetoController@delete');
+        });
+        
+        //Projeto Fase
+        $router->group(['prefix' => 'projetofase'], function ($router) {
+        
+            $router->get('/', 'ProjetoFaseController@getAll');
+            $router->post('/store', 'ProjetoFaseController@store');
+            $router->get('/show/{id}', 'ProjetoFaseController@show');
+            $router->put('/update/{id}', 'ProjetoFaseController@update');
+            $router->delete('/delete/{id}', 'ProjetoFaseController@delete');
+        });
+        
+        //Projeto Status
+        $router->group(['prefix' => 'projetostatus'], function ($router) {
+        
+            $router->get('/', 'ProjetoStatusController@getAll');
+            $router->post('/store', 'ProjetoStatusController@store');
+            $router->get('/show/{id}', 'ProjetoStatusController@show');
+            $router->put('/update/{id}', 'ProjetoStatusController@update');
+            $router->delete('/delete/{id}', 'ProjetoStatusController@delete');
+        });
     });
 });

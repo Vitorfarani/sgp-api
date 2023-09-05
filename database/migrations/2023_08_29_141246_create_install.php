@@ -271,7 +271,6 @@ class CreateInstall extends Migration
 
             $table->unsignedInteger('id', 10)->autoIncrement();
             $table->unsignedInteger('cliente_id')->nullable()->index();
-            $table->unsignedInteger('setor_cliente_id')->nullable()->index();
             $table->unsignedInteger('projeto_status_id')->nullable()->index();
             $table->unsignedInteger('projeto_fase_id')->nullable()->index();
             $table->string('contato_nome', 225)->nullable();
