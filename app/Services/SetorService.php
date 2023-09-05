@@ -25,7 +25,7 @@ class SetorService extends AbstractService implements BaseInterface
 
         return $query->get();
     }
-    
+
     public function getAll($filters)
     {
         $searchColumns = [
@@ -70,8 +70,9 @@ class SetorService extends AbstractService implements BaseInterface
 
     public function update($id, array $data)
     {
+        $data['id'] = $id;
         $setorCollection = new SetorCollection($data);
-        $validateResult = $setorCollection->validateData();
+        $validateResult = $setorCollection->validateData(true);
 
         if ($validateResult['error'])
             return $validateResult;
