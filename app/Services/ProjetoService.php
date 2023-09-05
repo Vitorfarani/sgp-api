@@ -25,8 +25,10 @@ class ProjetoService extends AbstractService implements BaseInterface
         $query = $this->projetoModel::query()
             ->with('cliente')
             ->with('projetoFase')
-            ->with('projetoStatus');
-            //->with('projetoSetor')
+            ->with('projetoStatus')
+            ->with('projetoSetor')
+            ->with('projetoResponsavel')
+            ->with('projetoConhecimento');
 
         $this->filterActives($query, $filters);
         $this->applySearch($query, $filters, $searchColumns);

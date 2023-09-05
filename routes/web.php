@@ -114,6 +114,16 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
             $router->delete('/delete/{id}', 'ProjetoController@delete');
         });
         
+        //Projeto Conhecimento
+        $router->group(['prefix' => 'projetoconhecimento'], function ($router) {
+        
+            $router->get('/', 'ProjetoConhecimentoController@getAll');
+            $router->post('/store', 'ProjetoConhecimentoController@store');
+            $router->get('/show/{id}', 'ProjetoConhecimentoController@show');
+            $router->put('/update/{id}', 'ProjetoConhecimentoController@update');
+            $router->delete('/delete/{id}', 'ProjetoConhecimentoController@delete');
+        });
+        
         //Projeto Fase
         $router->group(['prefix' => 'projetofase'], function ($router) {
         
@@ -122,6 +132,26 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
             $router->get('/show/{id}', 'ProjetoFaseController@show');
             $router->put('/update/{id}', 'ProjetoFaseController@update');
             $router->delete('/delete/{id}', 'ProjetoFaseController@delete');
+        });
+        
+        //Projeto Responsavel
+        $router->group(['prefix' => 'projetoresponsavel'], function ($router) {
+        
+            $router->get('/', 'ProjetoResponsavelController@getAll');
+            $router->post('/store', 'ProjetoResponsavelController@store');
+            $router->get('/show/{id}', 'ProjetoResponsavelController@show');
+            $router->put('/update/{id}', 'ProjetoResponsavelController@update');
+            $router->delete('/delete/{id}', 'ProjetoResponsavelController@delete');
+        });
+        
+        //Projeto Setor
+        $router->group(['prefix' => 'projetosetor'], function ($router) {
+        
+            $router->get('/', 'ProjetoSetorController@getAll');
+            $router->post('/store', 'ProjetoSetorController@store');
+            $router->get('/show/{id}', 'ProjetoSetorController@show');
+            $router->put('/update/{id}', 'ProjetoSetorController@update');
+            $router->delete('/delete/{id}', 'ProjetoSetorController@delete');
         });
         
         //Projeto Status

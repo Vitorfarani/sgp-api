@@ -21,9 +21,9 @@ class ProjetoModel extends AbstractModel
         return $this->belongsTo(ClienteModel::class, 'cliente_id');
     }
 
-    public function projetoSetor(): BelongsTo
+    public function projetoSetor()
     {
-        return $this->belongsTo(SetorModel::class, 'setor_id');
+        return $this->hasMany(ProjetoSetorModel::class, 'projeto_id');
     }
 
     public function projetoStatus(): BelongsTo
@@ -34,5 +34,15 @@ class ProjetoModel extends AbstractModel
     public function projetoFase(): BelongsTo
     {
         return $this->belongsTo(ProjetoFaseModel::class, 'projeto_fase_id');
+    }
+
+    public function projetoConhecimento()
+    {
+        return $this->hasMany(projetoConhecimentoModel::class, 'projeto_id');
+    }
+
+    public function projetoResponsavel(): BelongsTo
+    {
+        return $this->belongsTo(projetoResponsavelModel::class, 'projeto_id');
     }
 }
