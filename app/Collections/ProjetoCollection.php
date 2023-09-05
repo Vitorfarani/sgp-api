@@ -26,15 +26,14 @@ class ProjetoCollection extends Collection
     {
         $rules = [
             'cliente_id' => 'required|integer',
-            'setor_cliente_id' => 'required|integer',
             'projeto_status_id' => 'required|integer',
             'projeto_fase_id' => 'required|integer',
-            'contato_nome' => 'nullable|string|max:225',
-            'contato_email' => 'nullable|string|email|max:155',
-            'contato_telefone' => 'nullable|string|max:45',
+            'contato_nome' => 'required|string|max:225',
+            'contato_email' => 'required|string|email|max:155',
+            'contato_telefone' => 'required|string|max:45',
             'nome' => 'required|string|max:150',
             'descricao' => 'required|string|max:255',
-            'sei' => 'nullable|string|max:45'
+            'sei' => 'required|string|max:45'
         ];
 
         $messages = [
