@@ -101,7 +101,6 @@ class CreateRelationships extends Migration
         Schema::table('projeto', function (Blueprint $table) {
 
             $table->foreign('cliente_id')->references('id')->on('cliente');
-            $table->foreign('setor_cliente_id')->references('id')->on('setor');
             $table->foreign('projeto_status_id')->references('id')->on('projeto_status');
             $table->foreign('projeto_fase_id')->references('id')->on('projeto_fase');
         });

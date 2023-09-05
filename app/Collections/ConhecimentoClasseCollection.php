@@ -17,9 +17,9 @@ class ConhecimentoClasseCollection extends Collection
     //Collection serve para validar os dados. Deve ser chamada no SERVICE.
     public function metodoExemploCollectionObject()
     {
-        return $this->map(function ($cliente) {
-            $cliente['nome'] = ucfirst($cliente['nome']);
-            return $cliente;
+        return $this->map(function ($item) {
+            $item['nome'] = ucfirst($item['nome']);
+            return $item;
         });
     }
 

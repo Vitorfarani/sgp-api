@@ -14,7 +14,6 @@ class ProjetoSeeder extends Seeder
         for ($i = 1; $i <= 5; $i++) {
             $projetos[] = [
                 'cliente_id' => rand(1, 5), // Substitua pelos IDs reais de clientes
-                'setor_cliente_id' => rand(1, 2), // Substitua pelos IDs reais de setores
                 'projeto_status_id' => null, // Substitua pelos IDs reais de status de projeto
                 'projeto_fase_id' => rand(1, 2), // Substitua pelos IDs reais de fases de projeto
                 'contato_nome' => 'Contato ' . $i,
