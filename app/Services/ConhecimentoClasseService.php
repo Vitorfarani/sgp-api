@@ -15,6 +15,15 @@ class ConhecimentoClasseService extends AbstractService implements BaseInterface
     {
         $this->conhecimentoClasseModel = $conhecimentoClasseModel;
     }
+    
+    public function getAllSimple()
+    {
+        $query = $this->conhecimentoClasseModel::query();
+
+        $this->filterActives($query);
+
+        return $query->get();
+    }
 
     public function getAll($filters)
     {

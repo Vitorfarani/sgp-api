@@ -16,6 +16,15 @@ class EmpresaService extends AbstractService implements BaseInterface
         $this->empresa = $empresa;
     }
 
+    public function getAllSimple()
+    {
+        $query = $this->empresa::query();
+
+        $this->filterActives($query);
+
+        return $query->get();
+    }
+
     public function getAll($filters)
     {
         $searchColumns = ['nome','endereco'];

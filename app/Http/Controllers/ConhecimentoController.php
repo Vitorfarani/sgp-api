@@ -16,6 +16,17 @@ class ConhecimentoController extends BaseController implements ControllerInterfa
         $this->conhecimentoService = $conhecimentoService;
     }
 
+    public function getAllSimple()
+    {
+        try {
+            $data = $this->conhecimentoService->getAllSimple();
+
+            return $this->createApiResponse($data);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
+        }
+    }
+
     public function getAll(Request $request)
     {
         try {

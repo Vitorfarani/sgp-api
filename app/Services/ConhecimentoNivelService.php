@@ -15,6 +15,14 @@ class ConhecimentoNivelService extends AbstractService implements BaseInterface
     {
         $this->conhecimentoNivelModel = $conhecimentoNivelModel;
     }
+    public function getAllSimple()
+    {
+        $query = $this->conhecimentoNivelModel::query();
+
+        $this->filterActives($query);
+
+        return $query->get();
+    }
 
     public function getAll($filters)
     {

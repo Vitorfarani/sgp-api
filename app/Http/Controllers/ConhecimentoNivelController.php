@@ -16,6 +16,17 @@ class ConhecimentoNivelController extends BaseController implements ControllerIn
         $this->conhecimentoNivelService = $conhecimentoNivelService;
     }
 
+    public function getAllSimple()
+    {
+        try {
+            $data = $this->conhecimentoNivelService->getAllSimple();
+
+            return $this->createApiResponse($data);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
+        }
+    }
+
     public function getAll(Request $request)
     {
         try {
