@@ -163,5 +163,15 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
             $router->put('/update/{id}', 'ProjetoStatusController@update');
             $router->delete('/delete/{id}', 'ProjetoStatusController@delete');
         });
+
+
+        $router->group(['prefix' => 'colaborador'], function ($router) {
+        
+            $router->get('/', 'ColaboradorController@getAll');
+            $router->post('/store', 'ColaboradorController@store');
+            $router->get('/show/{id}', 'ColaboradorController@show');
+            $router->put('/update/{id}', 'ColaboradorController@update');
+            $router->delete('/delete/{id}', 'ColaboradorController@delete');
+        });
     });
 });

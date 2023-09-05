@@ -20,11 +20,11 @@ class SetorCollection extends Collection
         });
     }
 
-    public function validateData()
+    public function validateData($update = false)
     {
         $regras = [
-            'nome' => 'required|string|max:45|unique:setor,nome',
-            'sigla' => 'required|string|max:45|unique:setor,sigla',
+            'nome' => 'required|string|max:45|unique:setor,nome' . ($update ? ',' . $this->items['id'] : ''),
+            'sigla' => 'required|string|max:45|unique:setor,sigla' . ($update ? ',' . $this->items['id'] : ''),
             'responsavel_id' => 'nullable|exists:colaborador,id',
             'subordinacao_id' => 'nullable|exists:setor,id'
         ];
