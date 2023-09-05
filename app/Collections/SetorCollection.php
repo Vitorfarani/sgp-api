@@ -33,7 +33,8 @@ class SetorCollection extends Collection
             'required' => 'O campo :attribute é obrigatório.',
             'unique' => 'O campo :attribute já está em uso .',
             'max' => 'O campo :attribute não pode ter mais de :max caracteres.',
-            'email' => 'O campo :attribute deve ser um endereço de e-mail válido.',
+            'exists' => 'O campo :attribute não é válido'
+
         ];
 
         $validador = Validator::make($this->items, $regras, $mensagens);

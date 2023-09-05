@@ -21,15 +21,14 @@ class SetorService extends AbstractService implements BaseInterface
         $searchColumns = [
             'nome',
             'sigla',
-            'telefone',
-            'responsavel',
-            'subordinacao'
+            'responsavel_id',
+            'subordinacao_id'
         ];
         $sortableColumns = [
             'nome',
             'sigla',
-            'responsavel',
-            'subordinacao'
+            'responsavel_id',
+            'subordinacao_id'
         ];
 
         $query = $this->setorModel::query();

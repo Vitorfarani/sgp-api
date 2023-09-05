@@ -21,8 +21,6 @@ class SetorController extends BaseController implements ControllerInterface
 
     public function getAll(Request $request)
     {
-        var_dump($this->bindFilters($request));die;
-
         try {
             $filters = $this->bindFilters($request);
             $data = $this->setorService->getAll($filters);
