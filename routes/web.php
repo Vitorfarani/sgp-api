@@ -42,6 +42,7 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
         //cliente
         $router->group(['prefix' => 'cliente'], function ($router) {
             $router->get('/', 'ClienteController@getAll');
+            $router->get('/simple', 'ClienteController@getAllSimple');
             $router->post('/store', 'ClienteController@store');
             $router->get('/show/{id}', 'ClienteController@show');
             $router->put('/update/{id}', 'ClienteController@update');
@@ -52,6 +53,7 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
         $router->group(['prefix' => 'empresa'], function ($router) {
         
             $router->get('/', 'EmpresaController@getAll');
+            $router->get('/simple', 'EmpresaController@getAllSimple');
             $router->post('/store', 'EmpresaController@store');
             $router->get('/show/{id}', 'EmpresaController@show');
             $router->put('/update/{id}', 'EmpresaController@update');
@@ -62,6 +64,7 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
         $router->group(['prefix' => 'setor'], function ($router) {
         
             $router->get('/', 'SetorController@getAll');
+            $router->get('/simple', 'SetorController@getAllSimple');
             $router->post('/store', 'SetorController@store');
             $router->get('/show/{id}', 'SetorController@show');
             $router->put('/update/{id}', 'SetorController@update');
@@ -72,6 +75,7 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
         $router->group(['prefix' => 'conhecimento'], function ($router) {
         
             $router->get('/', 'ConhecimentoController@getAll');
+            $router->get('/simple', 'ConhecimentoController@getAllSimple');
             $router->post('/store', 'ConhecimentoController@store');
             $router->get('/show/{id}', 'ConhecimentoController@show');
             $router->put('/update/{id}', 'ConhecimentoController@update');
@@ -82,6 +86,7 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
         $router->group(['prefix' => 'conhecimentoclasse'], function ($router) {
         
             $router->get('/', 'ConhecimentoClasseController@getAll');
+            $router->get('/simple', 'ConhecimentoClasseController@getAllSimple');
             $router->post('/store', 'ConhecimentoClasseController@store');
             $router->get('/show/{id}', 'ConhecimentoClasseController@show');
             $router->put('/update/{id}', 'ConhecimentoClasseController@update');
@@ -92,6 +97,7 @@ $router->group(['prefix' => 'api/v1'], function () use (&$router) {
         $router->group(['prefix' => 'conhecimentonivel'], function ($router) {
         
             $router->get('/', 'ConhecimentoNivelController@getAll');
+            $router->get('/simple', 'ConhecimentoNivelController@getAllSimple');
             $router->post('/store', 'ConhecimentoNivelController@store');
             $router->get('/show/{id}', 'ConhecimentoNivelController@show');
             $router->put('/update/{id}', 'ConhecimentoNivelController@update');

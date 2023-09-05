@@ -16,6 +16,17 @@ class ClienteController extends BaseController implements ControllerInterface
         $this->clienteService = $clienteService;
     }
 
+    public function getAllSimple()
+    {
+        try {
+            $data = $this->clienteService->getAllSimple();
+
+            return $this->createApiResponse($data);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
+        }
+    }
+
     public function getAll(Request $request)
     {
         try {

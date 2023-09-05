@@ -28,6 +28,17 @@ class ConhecimentoClasseController extends BaseController implements ControllerI
         }
     }
 
+    public function getAllSimple()
+    {
+        try {
+            $data = $this->conhecimentoClasseService->getAllSimple();
+
+            return $this->createApiResponse($data);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
+        }
+    }
+
     public function store(Request $request)
     {   
         try {
