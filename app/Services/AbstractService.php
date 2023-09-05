@@ -35,7 +35,7 @@ abstract class AbstractService
         }
     }
     
-    public function filterActives(Builder $query, $filters): void
+    public function filterActives(Builder $query, $filters = []): void
     {
         if (isset($filters['active'])) {
             $query->where('active', $filters['active']);
