@@ -17,7 +17,16 @@ class SetorController extends BaseController implements ControllerInterface
     }
 
 
+    public function getAllSimple()
+    {
+        try {
+            $data = $this->setorService->getAllSimple();
 
+            return $this->createApiResponse($data);
+        } catch (\Throwable | \Exception $e) {
+            return $this->createApiErrorResponse($e);
+        }
+    }
 
     public function getAll(Request $request)
     {
@@ -30,7 +39,7 @@ class SetorController extends BaseController implements ControllerInterface
             return $this->createApiErrorResponse($e);
         }
     }
-    
+
 
 
     public function store(Request $request)

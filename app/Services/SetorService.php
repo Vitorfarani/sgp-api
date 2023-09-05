@@ -16,6 +16,16 @@ class SetorService extends AbstractService implements BaseInterface
         $this->setorModel = $setorModel;
     }
 
+
+    public function getAllSimple()
+    {
+        $query = $this->setorModel::query();
+
+        $this->filterActives($query);
+
+        return $query->get();
+    }
+    
     public function getAll($filters)
     {
         $searchColumns = [
