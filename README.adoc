@@ -2,14 +2,6 @@
 
 Este guia irá ajudá-lo a configurar o ambiente necessário para executar a API do Sistema de Gerenciamento de Projetos e Tarefas em ambiente local.
 
-### Pré-requisitos
-
-1. **PHP 7.3 ou superior:** Certifique-se de ter o PHP instalado em seu sistema. Você pode verificar sua versão do PHP usando o comando `php -v`.
-
-2. **Composer:** O Composer é uma ferramenta de gerenciamento de pacotes para PHP. Ele é usado para instalar as dependências do projeto. Você pode baixar o Composer em [getcomposer.org](https://getcomposer.org/download/).
-
-3. **Banco de Dados:** MySQL 8* em ambiente local (xampp | laragon | phpserver)
-
 ### Clonando o Repositório
 
 Clone o repositório utilizando o seguinte comando:
@@ -17,6 +9,24 @@ Clone o repositório utilizando o seguinte comando:
 ```sh
 git clone -b master git@10.11.62.153:sites-proderj/sgp-api.git
 ```
+
+## Rodando em Devcontainer
+##### Requisitos
+1. **Docker & Compose Plugin:** Siga os passos deste [tutorial de instalação](https://docs.docker.com/compose/install/)
+2. **VsCode & Devcontainer Extension:** Com o VsCode aberto, `Ctrl /Cmd + Ctrl + X`, pesquisar por `ms-vscode-remote.vscode-remote-extensionpack` e instale
+##### Passos
+1. Reabra o projeto no container remoto image::docs/remote.png[align="center", width=70%]
+2. Espere até a menssagem indicada image::docs/done.png[align="center", width=70%]
+3. Para depurar, image::docs/debug.png[align="center", width=70%]
+
+
+## Rodando Localmente
+### Pré-requisitos
+1. **PHP 7.3 ou superior:** Certifique-se de ter o PHP instalado em seu sistema. Você pode verificar sua versão do PHP usando o comando `php -v`.
+
+2. **Composer:** O Composer é uma ferramenta de gerenciamento de pacotes para PHP. Ele é usado para instalar as dependências do projeto. Você pode baixar o Composer em [getcomposer.org](https://getcomposer.org/download/).
+
+3. **Banco de Dados:** MySQL 8* em ambiente local (xampp | laragon | phpserver)
 
 ### Instalando Dependências
 
