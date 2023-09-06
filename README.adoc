@@ -11,17 +11,17 @@ git clone -b master git@10.11.62.153:sites-proderj/sgp-api.git
 ```
 
 ## Rodando em Devcontainer
-##### Requisitos
-1. **Docker & Compose Plugin:** Siga os passos deste [tutorial de instalação](https://docs.docker.com/compose/install/)
-2. **VsCode & Devcontainer Extension:** Com o VsCode aberto, `Ctrl /Cmd + Ctrl + X`, pesquisar por `ms-vscode-remote.vscode-remote-extensionpack` e instale
-##### Passos
-1. Reabra o projeto no container remoto:
-image::docs/remote.png[align="center", width=70%]
-2. Espere até a menssagem indicada:
-image::docs/done.png[align="center", width=70%]
-3. Para depurar:
-image::docs/debug.png[align="center", width=70%]
+### Requisitos
+- **Docker & Compose Plugin:** Siga os passos deste https://docs.docker.com/compose/install[tutorial de instalação].
+- **VSCode & Devcontainer Extension:** Com o VSCode aberto, `(Ctrl||Cmd) + Shift + X`, pesquisar por `ms-vscode-remote.vscode-remote-extensionpack` e instale.
 
+### Passos
+#### 1. Reabra o projeto no container remoto
+image::docs/remote.png[align="center", width=70%]
+#### 2. Espere até a menssagem indicada
+image::docs/done.png[align="center", width=70%]
+#### 3. Caso queira depurar ...
+image::docs/debug.png[align="center", width=70%]
 
 ## Rodando Localmente
 ### Pré-requisitos
