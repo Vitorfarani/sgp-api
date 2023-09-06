@@ -15,9 +15,12 @@ git clone -b master git@10.11.62.153:sites-proderj/sgp-api.git
 1. **Docker & Compose Plugin:** Siga os passos deste [tutorial de instalação](https://docs.docker.com/compose/install/)
 2. **VsCode & Devcontainer Extension:** Com o VsCode aberto, `Ctrl /Cmd + Ctrl + X`, pesquisar por `ms-vscode-remote.vscode-remote-extensionpack` e instale
 ##### Passos
-1. Reabra o projeto no container remoto image::docs/remote.png[align="center", width=70%]
-2. Espere até a menssagem indicada image::docs/done.png[align="center", width=70%]
-3. Para depurar, image::docs/debug.png[align="center", width=70%]
+1. Reabra o projeto no container remoto:
+image::docs/remote.png[align="center", width=70%]
+2. Espere até a menssagem indicada:
+image::docs/done.png[align="center", width=70%]
+3. Para depurar:
+image::docs/debug.png[align="center", width=70%]
 
 
 ## Rodando Localmente
@@ -30,7 +33,7 @@ git clone -b master git@10.11.62.153:sites-proderj/sgp-api.git
 
 ### Instalando Dependências
 
-Navegue até o diretório criado e execute: 
+Navegue até o diretório criado e execute:
 
 ```sh
 composer install
@@ -55,7 +58,7 @@ LOG_SLACK_WEBHOOK_URL=
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE= //nome da base local criada 
+DB_DATABASE= //nome da base local criada
 DB_USERNAME= //user definido
 DB_PASSWORD= //senha se houver
 
@@ -76,7 +79,7 @@ php artisan migrate:fresh --seed
 ```sh
 php artisan jwt:secret
 ```
-## Rodar locahost 
+## Rodar locahost
 Vá até o diretório raiz do projeto e execute:
 
 ### sem SSL
