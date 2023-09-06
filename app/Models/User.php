@@ -14,7 +14,7 @@ class User extends AbstractModel implements AuthenticatableContract, Authorizabl
 {
     use Notifiable, HasFactory, Authenticatable, Authorizable;
     
-    protected $table = 'User';
+    protected $table = 'user';
 
     protected $fillable = [
         'name',
