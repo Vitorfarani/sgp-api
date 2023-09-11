@@ -1,0 +1,37 @@
+{
+  "name": "SGP",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "sgp-api",
+  "workspaceFolder": "/var/www/",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "php.validate.executablePath": "/usr/local/bin/php",
+        "php.executablePath": "/usr/local/bin/php",
+        "launch": {
+          "configurations": [
+            {
+              "name": "Debug",
+              "type": "php",
+              "request": "launch",
+              "port": 9003,
+              "pathMappings": {
+                "/var/www/": "${localWorkspaceFolder}"
+              },
+              "log": true
+            }
+          ]
+        },
+        "extensions": [
+          "xdebug.php-debug"
+        ]
+      },
+      "extensions": [
+        "xdebug.php-debug"
+      ]
+    }
+  },
+  "postCreateCommand": ".devcontainer/postCreateCommand.sh",
+	"postStartCommand": ".devcontainer/postStartCommand.sh",
+	"shutdownAction": "stopCompose"
+}

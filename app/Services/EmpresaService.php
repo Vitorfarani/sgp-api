@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Services;
+
+use App\Collections\EmpresaCollection;
+use App\Interfaces\BaseInterface;
+use App\Models\EmpresaModel;
+use Exception;
+
+class EmpresaService extends AbstractService implements BaseInterface
+{
+    protected $empresa;
+
+    public function __construct(EmpresaModel $empresa)
+    {
+        $this->empresa = $empresa;
+    }
+
+    public function getAllSimple()
+    {
+        $query = $this->empresa::query();
+
+        $this->filterActives($query);
+
+        return $query->get();
+    }
+
+    public function getAll($filters)
+    {
+        $searchColumns = ['nome','endereco'];
+        $sortableColumns = ['nome','endereco'];
+
+        $query = $this->empresa::query();
+
+        $this->filterActives($query, $filters);
+        $this->applySearch($query, $filters, $searchColumns);
+        $this->applyOrder($query, $filters, $sortableColumns);
+
+        return $query->paginate($filters['perPage']);
+    }
+
+    public function store(array $data)
+    {
+        $empresaCollection = new EmpresaCollection($data);
+        $validateResult = $empresaCollection->validateData();
+
+        if ($validateResult['error']) return $validateResult;
+
+        return $this->empresa::create($validateResult['valid_data']);
+    }
+
+    public function show($id)
+    {
+        $empresa = $this->empresa::find($id);
+        if (!$empresa) throw new Exception("Cliente não encontrado", 404);
+        return $empresa;
+    }
+
+    public function update($id, array $data)
+    {
+        $empresaCollection = new EmpresaCollection($data);
+        $validateResult = $empresaCollection->validateData();
+
+        if ($validateResult['error']) return $validateResult;
+        
+        $empresa = $this->empresa::find($id);
+        if($empresa) $empresa->update($validateResult['valid_data']); 
+
+        return $this->show($id);
+    }
+
+    public function delete($id)
+    {
+        return $this->empresa::find($id)->delete();
+    }
+}
